@@ -447,6 +447,10 @@ the template.
 | Header nav collapses below 1024px instead of 800px. The mobile contact bar and its body padding move with it | `css/styles.css` | Five links plus the call button need about 1010px in one row. At 820px the header wrapped to two rows and pushed the page wider than the screen |
 | GA4 loads only when `location.hostname` is the config domain or its `www.`, so local previews and other hosts never report (10 October 2026) | `js/main.js` (`injectGA4`) | GA4 for 12 September to 9 October counted preview sessions as visitors: 5 of 37 users arrived on the day of a local preview session. The template has no guard |
 | A GA4 `generate_lead` event fires once the ingest function accepts a form submission, carrying the job type, `lead_source: web_form` and the page, and nothing the visitor typed (10 October 2026) | `js/main.js` (form submit handler) | The form submits by fetch and shows its success message in place, so GA4 never saw a lead: its leads report read zero by construction. Every template site has the same gap |
+| A per-browser internal-traffic flag: `?internal=1` on any URL stores `pts_internal` in `localStorage`, `?internal=0` removes it, the parameter is stripped with `history.replaceState`, and while set GA4 is configured with `traffic_type: "internal"` (12 November 2026) | `js/main.js` (`injectGA4`) | Brad's IP changes (Aussie Broadband) and he also browses on mobile data, so an IP-based internal traffic rule misses his visits. Storage access is guarded so private windows still load GA normally |
+
+**Excluding your own visits.** Open `https://perthtilingspecialists.com.au/?internal=1` once in each browser and device you use; GA4 then tags that browser's traffic as internal, which the Internal Traffic data filter excludes.
+Open `https://perthtilingspecialists.com.au/?internal=0` in a browser to undo it, and its visits count as normal again.
 
 **Backport notes.** Extensionless URLs, block-rendered pages, `jobTypes` and
 the em dash cleanup are now shared by two builds, so they're good template

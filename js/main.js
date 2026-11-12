@@ -71,7 +71,35 @@
     window.dataLayer = window.dataLayer || [];
     window.gtag = function () { window.dataLayer.push(arguments); };
     window.gtag("js", new Date());
-    window.gtag("config", id);
+    /* Per-browser internal-traffic opt-out (12 November 2026). Opening any
+       page with ?internal=1 stores a flag in this browser and ?internal=0
+       clears it. While it is set, the config carries traffic_type "internal",
+       which GA4's Internal Traffic data filter excludes, so Brad's visits drop
+       out without an IP rule. Storage can throw (private windows, blocked
+       site data), so every access is guarded and GA loads as normal. */
+    var INTERNAL_KEY = "pts_internal";
+    var internalFlag = null;
+    var internal = false;
+    try { internalFlag = new URLSearchParams(window.location.search).get("internal"); } catch (e) {}
+    if (internalFlag === "1") {
+      internal = true;
+      try { window.localStorage.setItem(INTERNAL_KEY, "1"); } catch (e) {}
+    } else if (internalFlag === "0") {
+      try { window.localStorage.removeItem(INTERNAL_KEY); } catch (e) {}
+    } else {
+      try { internal = window.localStorage.getItem(INTERNAL_KEY) === "1"; } catch (e) {}
+    }
+    /* Drop the parameter before gtag reads page_location, so it never
+       reaches GA4 and a shared or bookmarked URL doesn't carry it. */
+    if (internalFlag !== null) {
+      try {
+        var cleanUrl = new URL(window.location.href);
+        cleanUrl.searchParams.delete("internal");
+        window.history.replaceState(window.history.state, "", cleanUrl.pathname + cleanUrl.search + cleanUrl.hash);
+      } catch (e) {}
+    }
+    if (internal) window.gtag("config", id, { traffic_type: "internal" });
+    else window.gtag("config", id);
     /* gtag.js is ~170KB and ~250ms of script evaluation. It's fetched only
        after the load event AND the browser's first largest-contentful-paint
        report: on a fast connection "load" can fire before the first paint, and
