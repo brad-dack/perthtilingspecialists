@@ -171,6 +171,17 @@ window.SITE_CONFIG = {
         ] },
         { type: "p", text: "The detail is on the [floor tiling](floor-tiling-perth.html) and [bathroom tiling](bathroom-tiling-perth.html) pages, and what the stages add to a price is on the [cost guide](tiling-cost-perth.html)." },
 
+        /* Added 14 Nov 2026 (home v5), for tiling companies perth, tiling
+           company perth and tiling services perth (SEO audit of 13 Nov 2026,
+           national estimates). Advice on choosing, not a claim to be one. No
+           regulatory claim: contract rights stay on the cost guide. ABN Lookup
+           checked 14 Nov 2026 at abr.business.gov.au: an Australian Government
+           service, free, no login, search by ABN or name, shows whether an ABN
+           is active or cancelled and its GST status. */
+        { type: "h2", text: "How to choose a tiling company in Perth" },
+        { type: "p", text: "Most of what separates a good tiling company from a poor one shows in how they quote. Ask for the scope in writing, line by line: removal, preparation, waterproofing, tiling and making good. Ask what happens if the substrate turns out worse than expected, and how a variation gets approved before the extra work starts. For a bathroom, ask who does the waterproofing and what paperwork you get for it." },
+        { type: "p", text: "Check the business's ABN on [ABN Lookup](https://abr.business.gov.au/), the Australian Government's free search, which shows whether an ABN is active and registered for GST. Your rights on a WA tiling contract, including the deposit cap, are in our [cost guide](tiling-cost-perth.html)." },
+
         { type: "h2", text: "Where we cover" },
         { type: "p", text: "The Perth metropolitan area, north and south of the river, and out to the eastern suburbs. If you are outside the metro area, tell us where you are and we will say straight away whether we can find someone rather than leaving you waiting." },
         /* TODO (Brad): deliberately no suburb list and no area pages. Area
@@ -450,6 +461,9 @@ window.SITE_CONFIG = {
         { type: "p", text: "A flat, sound, dry substrate is cheap to tile. One that needs grinding, patching or self-levelling compound is not. A floor that moves, or that is still holding moisture, is a problem to solve before tiling rather than a cost to absorb during it." },
         { type: "p", text: "The catch is that nobody can see it until the old floor comes up. A tiler quoting your job is estimating what they expect to find. This is why quotes for retiling carry variation clauses, and why a quote with no variation clause is not more generous, it is just less honest about the same risk." },
         { type: "p", text: "If you are replacing an existing floor, ask what happens if the substrate is worse than expected, and how that gets approved before the extra work starts." },
+        /* Added 14 Nov 2026 (floor v6): a link to the cost guide named for the
+           floor cost queries, which the cost guide owns. No price here. */
+        { type: "p", text: "What it costs to tile a floor in Perth, and what substrate work adds, is in our guide to the [cost to tile a floor](tiling-cost-perth.html)." },
 
         /* Added 8 Oct 2026 (draft v2), for "tile removal perth" and "tiling over
            existing tiles". All three Perth competitors read on that date cover
@@ -480,6 +494,10 @@ window.SITE_CONFIG = {
         { type: "p", text: "**Format.** Large format tiles need a flatter substrate than small ones, because any dip in the floor shows up as lippage at the edges. Getting a floor flat enough for a 600 by 600 or larger tile is often the real work in the job." },
         { type: "p", text: "**Layout.** A straight lay is the baseline. Diagonal, herringbone and brick bond patterns take longer, produce more cuts and more wastage, and demand a more accurate set out. The pattern is a labour decision as much as an aesthetic one." },
         { type: "p", text: "**Setting out.** Where the first full tile goes decides where the cut tiles end up. Done well, the cuts fall where nobody looks. Done badly, you get a sliver of tile along the most visible wall in the room. It is worth asking how the floor will be set out before it starts." },
+        /* Added 14 Nov 2026 (floor v6), for the People also ask question "What
+           is the 3/4/5 rule for tile?". Geometry, so no source. The 1/3 offset
+           rule for long tiles is left out until it has one [VERIFY]. */
+        { type: "p", text: "**Squaring up.** To check a room is square, tilers use the 3-4-5 rule: mark 3 along one line and 4 along the other from the same corner, and if the diagonal between the two marks is exactly 5, the corner is square. Any multiple works, such as 600, 800 and 1000 mm." },
         { type: "p", text: "**Wastage.** Order more tile than the measured area. Cuts, breakages and pattern lays all consume more than you would expect, and matching a tile from a different production batch later is unreliable because the colour can shift between batches." },
 
         { type: "h2", text: "Grout colour and joint width" },
@@ -590,7 +608,11 @@ window.SITE_CONFIG = {
       page: "bathroom-tiling-perth.html",
       name: "Bathroom Tiling",
       shortDescription: "",
-      metaTitle: "Bathroom Tiler Perth | Bathroom Tiling and Waterproofing",
+      /* v7, 14 Nov 2026: "Bathroom Tiling Perth" back at the front. The 16 Oct
+         title ("Bathroom Tiler Perth | Bathroom Tiling and Waterproofing") was
+         followed by impressions falling 144 to 36, and bathroom tiling perth
+         48 to 12 (SEO audit of 13 Nov 2026). Correlation, not proven. */
+      metaTitle: "Bathroom Tiling Perth | Bathroom Tiler and Waterproofing",
       metaDescription: "Bathroom tiling in Perth, from full retiles to regrouting. See what a bathroom tiling job involves and get your job quoted by a Perth bathroom tiler.",
       headline: "Bathroom Tiling in Perth",
       ctaText: "Get your bathroom tiling quoted",
@@ -609,7 +631,7 @@ window.SITE_CONFIG = {
         { type: "p", text: "This page explains what a bathroom tiling job involves in Perth, what the waterproofing rules actually require, and what to ask before you accept a quote. When you are ready, tell us about the job and we will pass it to a Perth tiler who can quote it." },
         { type: "p", text: "[Get your bathroom tiling quoted](#quote)" },
 
-        { type: "h2", text: "Waterproofing: what has to happen before the tiles go down" },
+        { type: "h2", text: "Bathroom waterproofing in Perth: what has to happen before the tiles go down" },
         { type: "p", text: "This section sits first because it is the part of the job you cannot inspect later and the part that costs the most to get wrong." },
         { type: "p", text: "Waterproofing in a domestic wet area is covered by **AS 3740:2021**, the current edition, which supersedes the 2010 version. Tile installation itself is covered by **AS 3958:2023, incorporating Amendment No. 1 (2024)**. The National Construction Code sets the requirements that apply to the work." },
         /* VERIFIED 15 Sep 2026 (claim register rows 1, 12, 2a). Intertek
@@ -920,8 +942,17 @@ window.SITE_CONFIG = {
            table; the floor one restates the lead and the FAQ. No figure was
            added. */
         { type: "p", text: "Hourly, two Perth sources put a tiler at $50 to $90 and around $60, and a cost guide site at $52 to $105, typically $74. By the square metre, standard floor labour is published at $42 to $94 or $55 to $75, as the table below shows." },
-        { type: "h3", text: "Cost to tile a floor, per square metre" },
+        /* Promoted from h3 to h2, 14 Nov 2026 (cost guide v9): the site's two
+           largest queries, cost to tile floor and tiling a floor cost, sat
+           under the tiler cost h2. Quote link added after the answer. */
+        { type: "h2", text: "How much does it cost to tile a floor in Perth?" },
         { type: "p", text: "For a standard floor, published Perth labour runs $42 to $94 per square metre (a cost guide site) or $55 to $75 (a Perth supplier), and the same supplier's general tile range adds $20 to $65 per square metre. Nationally, a guide puts a standard floor at $40 to $180 per square metre." },
+        { type: "p", text: "[Get your floor tiling job quoted](#quote)" },
+        /* TODO (Brad): an h3 "How much does a tiler charge per day?" belongs
+           under the tiler cost answer (People also ask, SEO audit of 13 Nov
+           2026: pay per day, m2 per day). [VERIFY] no Perth day rate or daily
+           output figure is in cost-guide-perth-figures.md. Add the h3 only
+           once one is collected there with its publisher type and date. */
         /* [VERIFY] resolved: all nine rows match figures file Section 2
            (Perth supplier, Perth supplier bathroom, cost guide site, Perth tile
            supplier, Perth builder, Perth tiler, tradie marketplace reclassified
@@ -1007,8 +1038,12 @@ window.SITE_CONFIG = {
            answer sat in an h3 under the renovation table. No new figure: each
            one is a table row on this page (labour table, preparation table,
            Tiling on its own). */
-        { type: "h2", text: "How much does it cost to tile a bathroom?" },
-        { type: "p", text: "Three Perth sources of three different types land on roughly $3,000 to $6,500 for tiling a standard bathroom, and a cost guide site puts it at $2,950 to $7,900, typically $5,250, excluding waterproofing. Per square metre, a Perth supplier puts bathroom tiling labour at $75 to $120, above the $55 to $75 the same supplier gives for a standard floor." },
+        /* "in Perth" and the opening clause added 14 Nov 2026 (v9) for
+           bathroom tiling cost (90 a month, Perth, Google Ads estimate). No
+           figure changed. */
+        { type: "h2", text: "How much does it cost to tile a bathroom in Perth?" },
+        { type: "p", text: "For bathroom tiling on its own, three Perth sources of three different types land on roughly $3,000 to $6,500 for a standard bathroom, and a cost guide site puts it at $2,950 to $7,900, typically $5,250, excluding waterproofing. Per square metre, a Perth supplier puts bathroom tiling labour at $75 to $120, above the $55 to $75 the same supplier gives for a standard floor." },
+        { type: "p", text: "[Get your bathroom tiling quoted](#quote)" },
         /* h3 added 29 Oct 2026 (cost guide v8): retile bathroom queries sat at
            74 to 79 with the answer mid-section, and "how much does it cost to
            retile a shower" is a People also ask question. No shower-only

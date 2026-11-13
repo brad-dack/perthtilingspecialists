@@ -1,6 +1,6 @@
 # Home: /
 
-Status: APPROVED | v4, Brad, 28 October 2026 ("do all 10"). v3 approved by Brad on 16 October 2026, v2 on 10 October 2026
+Status: APPROVED | v5, Brad, 14 November 2026 ("All 11 rows now"). v4 approved by Brad on 28 October 2026, v3 on 16 October 2026, v2 on 10 October 2026
 
 ## Head
 
@@ -21,6 +21,16 @@ committed. The zip and the scratchpad are both gone. `config.js`
 Structure as shipped: lead, a routing block ("Start with what you actually
 need") covering the three situations a reader is in, how the site works, what
 we can get quoted, FAQs about tiling jobs, and the enquiry form at `#quote`.
+
+## Draft v5, 14 November 2026
+
+One new H2, "How to choose a tiling company in Perth", before Where we cover.
+From the SEO audit of 13 November 2026 (Search Console, GA4 and leads 14 October to 10 November 2026, Australia). It targets tiling companies perth, tiling company perth and tiling
+services perth (national DataForSEO estimates). It is advice on choosing a
+tiler, not a claim to be one, and it carries no regulatory claim or figure:
+contract rights are a link to the cost guide. ABN Lookup was checked at
+abr.business.gov.au on 14 November 2026: an Australian Government service, free, no
+login, search by ABN or name, shows whether an ABN is active and its GST status.
 
 ## Edit, 8 October 2026
 

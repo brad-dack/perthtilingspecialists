@@ -1,6 +1,6 @@
 # Floor tiling: /floor-tiling-perth
 
-Status: APPROVED | v5, Brad, 28 October 2026 ("do all 10"). v4 approved by Brad on 10 October 2026
+Status: APPROVED | v6, Brad, 14 November 2026 ("All 11 rows now"). v5 approved by Brad on 28 October 2026, v4 on 10 October 2026
 
 ## Head
 
@@ -20,6 +20,16 @@ Structure as shipped: lead, what the page covers, substrate and why it drives
 the cost, setting out, AS 3958:2023, wall tiling outside wet areas, cracked,
 loose and drummy tiles with the drummy tile diagram, asbestos in older homes,
 and the enquiry form at `#quote`.
+
+## Draft v6, 14 November 2026
+
+Two paragraphs added, nothing reworded. From the SEO audit of 13 November 2026 (Search Console, GA4 and leads 14 October to 10 November 2026, Australia).
+- After "The substrate is where the money hides": a link to the cost guide with
+  the anchor "cost to tile a floor", for the floor cost queries the cost guide
+  owns. No price on this page.
+- Under "Tile format, layout and setting out": "Squaring up", the 3-4-5 rule,
+  for the People also ask question "What is the 3/4/5 rule for tile?". Geometry,
+  no source needed. The 1/3 offset rule is left out until it has a source.
 
 ## Draft v2, 8 October 2026
 

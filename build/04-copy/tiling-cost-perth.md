@@ -1,6 +1,6 @@
 # Cost guide: /tiling-cost-perth
 
-Status: APPROVED | v8, Brad, 29 October 2026 ("Do 3, 4, 6, 7, 8"). v7 approved by Brad on 28 October 2026, v6 by Brad on 16 October 2026, v5 and v4 on 10 October 2026
+Status: APPROVED | v9, Brad, 14 November 2026 ("All 11 rows now"). v8 approved by Brad on 29 October 2026, v7 on 28 October 2026, v6 on 16 October 2026, v5 and v4 on 10 October 2026
 
 ## Head
 
@@ -21,6 +21,19 @@ by side with their publisher types, why whole-renovation figures diverge while
 tiling-only figures converge, scope decomposition, budgeting sensibly, how to
 get a quote you can rely on, contract rights and the deposit cap, FAQs, and a
 CTA band. No form on this page: its quote links point at `/about#quote`.
+
+## Draft v9, 14 November 2026
+
+From the SEO audit of 13 November 2026 (Search Console, GA4 and leads 14 October to 10 November 2026, Australia). No figure added or changed.
+- The h3 "Cost to tile a floor, per square metre" becomes the h2 "How much does
+  it cost to tile a floor in Perth?": cost to tile floor (109 impressions) and
+  tiling a floor cost (106) are the site's two largest queries, both near 84.
+- The h2 "How much does it cost to tile a bathroom?" gains "in Perth", and its
+  first paragraph opens "For bathroom tiling on its own", for bathroom tiling
+  cost (90 a month, Perth, Google Ads estimate).
+- A quote link after each of those two answers.
+- Not done: a "How much does a tiler charge per day?" h3 (People also ask).
+  No Perth day rate is in the figures file. A TODO marks the spot in config.js.
 
 ## Draft v3, 8 October 2026
 

@@ -47,6 +47,7 @@ nobody was tracking.
 | 16 Oct 2026 | T21 | Search Console changes, 15 Sep to 12 Oct 2026 read: cost guide v6 (title, meta, two headings renamed to the tiler and floor cost queries, new h2 "How much does it cost to tile a bathroom?" linking to the bathroom page), home v3 title, bathroom v5 title | Brad ("do them all") | the 10 Oct titles and the cost guide meta approved 5 Oct | Zero clicks at positions 53 to 95, so these are matching changes, not CTR fixes. No figure was added. Links remain the main constraint. The GA4 internal-traffic filter and key events are still open for Brad |
 | 28 Oct 2026 | T21 | SEO audit read, Search Console and GA4 28 Sep to 25 Oct 2026: form added to the cost guide (v7) with answer-first paragraphs under its two lead headings, home v4 subheadline names the brand, floor v5 h2 "Replacing cracked, loose and drummy tiles", bathroom v6 varies one cost guide anchor. Titles left alone | Brad ("do all 10") | the cost guide's /about#quote button, the 16 Oct copy | The window straddles the 16 Oct changes: only 9 of its 28 days postdate them, so the next read should use 16 Oct onward only, and no title changes before mid-November. Queries naming Magill, Edwardstown, Morphett Vale, Hallett Cove and Brighton are Adelaide suburbs and are ignored. 7 sessions and 0 leads is too few to judge conversion. No figure was added |
 | 29 Oct 2026 | T21 | SEO audit read, Search Console 29 Sep to 26 Oct 2026: cost guide v8 adds h3s for tile removal cost and retiling a bathroom or shower, a national per m2 sentence and an extra-tile FAQ. Titles left alone. Not done: a day rate (no source), the "tiling specialists" heading and anchors the audit suggested (a heading or anchor calling the business tiling specialists would read as a contractor claim, and the brand is already in the home title and subheadline), and the 80-keyword competitor gap (checkatrade's off-trade and UK terms) | Brad ("Do 3, 4, 6, 7, 8") | | The window ends before the 28 Oct deploy, so most of the audit's ranking fixes were already live. The next read should use 28 Oct onward only. Adelaide suburb queries are ignored again. One figure added, from figures file Section 8 |
+| 14 Nov 2026 | T21 | SEO audit read, Search Console, GA4 and leads 14 Oct to 10 Nov 2026, Australia: Service schema removed from the three services[] pages (bake.js; it named this business as provider of "Bathroom Tiling"); bathroom v7 title back to "Bathroom Tiling Perth | Bathroom Tiler and Waterproofing" and waterproofing h2 names Perth; cost guide v9 floor cost h3 promoted to h2, bathroom cost h2 names Perth, two quote links; floor v6 cost guide link and 3-4-5 rule; home v5 "How to choose a tiling company in Perth" | Brad ("All 11 rows now") | the 6 Nov plan of no copy changes before the 17 to 20 Nov read | The bathroom page fell 144 to 36 impressions after the 16 Oct title. Correlation, not proven. Two bathroom changes shipped together, so they cannot be read apart. Dropped: the tiling specialists heading (29 Oct decision), moving cost queries to the service pages (the cost guide owns every price), tiling jobs queries (job seekers), Adelaide suburb queries. Not done: a day rate h3 (no source), the 1/3 offset rule (no source), QA status PASS (needs GA4 Realtime seen by Brad). No figure was added |
 
 ## Open items
 
@@ -247,6 +248,75 @@ launch, which are all zero.
   not configured, and preview and owner traffic were counted. The first and
   third are fixed in js/main.js (Decisions, 10 Oct 2026). Key events and the
   internal traffic filter are open items for Brad.
+
+### Search Console read, 6 November 2026
+
+From the Performance export downloaded on 6 November 2026: web search, all
+countries, last 3 months. Data runs from 15 September to 3 November 2026. The
+export is not filtered to Australia and has weekly totals only, with no daily
+query data.
+
+**Performance.** 1,269 impressions, 1 click, on the cost guide on desktop. It
+is the site's first recorded search click. Australia 1,238 at 65.5.
+
+| period | impressions per day | avg position | changes in the period |
+|---|---|---|---|
+| 15 to 19 Sep | 20 | 72.6 | launch fixes |
+| 20 to 26 Sep | 16 | 67.1 | |
+| 27 Sep to 3 Oct | 20 | 69.5 | |
+| 4 to 10 Oct | 36 | 70.4 | 8 and 10 Oct copy |
+| 11 to 17 Oct | 38 | 61.3 | 16 Oct titles and headings |
+| 18 to 24 Oct | 11 | 46.0 | |
+| 25 to 31 Oct | 25 | 53.3 | 28 and 29 Oct form and sections |
+| 1 to 3 Nov (3 days) | 47 | 72.7 | |
+
+Later positions below are estimates: the 3 October snapshot (15 to 29
+September) subtracted from this export. That snapshot's filter is not stated
+for its page and query tables, so treat them as approximate.
+
+| page | 15 to 29 Sep | 30 Sep to 3 Nov, estimated |
+|---|---|---|
+| /tiling-cost-perth | 146 at 71.2 | about 722 at 66.8 |
+| /bathroom-tiling-perth | 56 at 69.0 | about 154 at 65.2 |
+| / | 33 at 63.8 | about 65 at 35.6 |
+| /floor-tiling-perth | 1 at 96.0 | about 54 at 55.4 |
+| /about | 10 at 63.3 | about 32 at 52.6 |
+
+| query | 15 to 29 Sep | 30 Sep to 3 Nov, estimated |
+|---|---|---|
+| how much does a tiler cost | 82.3 | 66.4 |
+| tiler cost | 69.7 | 48.4 |
+| tiling a floor cost | 76.1 | 79.1 |
+| cost to tile floor | 78.2 | 80.0 |
+| bathroom tiling perth | 74.7 | 77.2 |
+| perth bathroom tiling | 74.2 | 78.8 |
+
+Reading:
+
+- No lasting damage from the changes shows in this export. Every page's
+  estimated position is better than in September, but causation is not
+  established: impressions were already about 34 a day on 1 to 4 October,
+  before the 8 October changes, so some of the rise is probably the site ageing.
+- The 18 to 24 October dip is the only sign of possible harm. Impressions fell
+  about 70% in the week after the 16 October changes, then recovered. The export
+  cannot say whether those changes caused it.
+- The 72.7 for 1 to 3 November is three days at the highest impressions per day
+  so far. It is probably a change in which queries showed, not a ranking loss:
+  the largest queries sit near position 80. Not confirmed, because the export has
+  no daily query data.
+- The 28 and 29 October changes cannot be judged yet. Only 1 to 3 November falls
+  fully after them.
+- 1,013 of the 1,067 impressions in the query table (95%) are beyond position
+  50. tilers perth and perth tilers still have 1 impression each, at 66 and 74,
+  the same as on 3 October. Links remain the likely constraint. Backlinks were
+  not checked in this read.
+- Overseas impressions at positions 5 to 11 flatter the all-country averages.
+  Filter to Australia next time.
+
+Next read, about 17 to 20 November 2026: Australia only, 30 October onward
+against a same-length window ending 15 October, by query. No copy changes
+before then. Superseded 14 November 2026: Brad approved the 13 November
+audit changes, so the next read should use 15 November onward only.
 
 ## Backport
 

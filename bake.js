@@ -857,8 +857,11 @@ function buildPages() {
       head({
         title: svc.metaTitle, description: svc.metaDescription, file: svc.page,
         faqs: faqsFromBlocks(svc.blocks),
+        /* No Service schema until a renter is signed (14 Nov 2026): it named
+           this business as the provider of "Bathroom Tiling", which About
+           says it does not do, and it typed the cost guide as a service.
+           serviceSchema() is kept for when a renter's details exist. */
         extraSchemas: [
-          serviceSchema(svc, canonicalFor(svc.page)),
           breadcrumbSchema(svc.name, canonicalFor(svc.page))
         ]
       }),

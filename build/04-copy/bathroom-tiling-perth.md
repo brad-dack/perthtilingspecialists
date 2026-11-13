@@ -1,6 +1,6 @@
 # Bathroom tiling: /bathroom-tiling-perth
 
-Status: APPROVED | v6, Brad, 28 October 2026 ("do all 10"). v5 approved by Brad on 16 October 2026, v4 on 10 October 2026
+Status: APPROVED | v7, Brad, 14 November 2026 ("All 11 rows now"). v6 approved by Brad on 28 October 2026, v5 on 16 October 2026, v4 on 10 October 2026
 
 ## Head
 
@@ -24,6 +24,19 @@ regrouting, splashbacks, and the enquiry form at `#quote`.
 This is the highest-risk page on the site for implied capability. Every
 sentence in the waterproofing section describes what the contractor should do
 and what the homeowner should check, never what we do.
+
+## Draft v7, 14 November 2026
+
+From the SEO audit of 13 November 2026 (Search Console, GA4 and leads 14 October to 10 November 2026, Australia).
+- **Title** back to "Bathroom Tiling Perth | Bathroom Tiler and Waterproofing"
+  (56). After the v5 title (16 October), the page's impressions fell 144 to 36
+  and bathroom tiling perth 48 to 12, perth bathroom tiling 45 to 10, against
+  the previous 28 days. Correlation, not proven: the v4 regrouting additions of
+  10 October are the other candidate.
+- **H2** "Waterproofing: what has to happen before the tiles go down" becomes
+  "Bathroom waterproofing in Perth: what has to happen before the tiles go
+  down", for waterproofing perth and bathroom waterproofing perth. Shipped with
+  the title, so the two cannot be read apart.
 
 ## Draft v2, 8 October 2026
 
