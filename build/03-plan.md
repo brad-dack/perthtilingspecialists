@@ -20,7 +20,7 @@ dropped because the claim is not on any page, two sourced.
 
 | file | route | config key | priority | primary keyword | secondary keywords | template fit |
 |---|---|---|---|---|---|---|
-| index.html | / | pages.home | 1, built first | tiler perth / tiling perth | perth tilers, tilers perth | engine change: renders from pages.home.blocks, not the stock services grid |
+| index.html | / | pages.home | 1, built first | tiler perth / tiling perth | perth tilers, tilers perth, tiling company perth, tiling companies perth, tiling service perth, tiling services perth (added 16 November 2026) | engine change: renders from pages.home.blocks, not the stock services grid |
 | floor-tiling-perth.html | /floor-tiling-perth | services[0] | 1 on volume | floor tiling perth | wall tiling perth, tile repairs perth, cracked tiles, drummy tiles | fits |
 | bathroom-tiling-perth.html | /bathroom-tiling-perth | services[1] | 2 | bathroom tiler perth | bathroom waterproofing perth, shower waterproofing, regrouting, splashback | fits |
 | tiling-cost-perth.html | /tiling-cost-perth | services[2] | 1, link asset | tiling cost perth | tiling cost per m2 perth, tiler cost perth, tiler rates per hour | engine change: it is a services[] page but not a job, so the form's job picker reads contact.jobTypes instead of services[].name |
@@ -40,7 +40,7 @@ spaces.
 
 | file | title | chars | meta | chars | h1 |
 |---|---|---|---|---|---|
-| index.html | Tiler Perth \| Perth Tiling Specialists \| Tiling Quotes | 54 | Looking for a tiler in Perth? Tell us about your floor, wall or bathroom tiling job and we will pass it to a Perth tiler who can quote it. | 138 | Find a Tiler in Perth for Floors, Walls and Bathrooms |
+| index.html | Tiler Perth \| Find a Tiling Company or Tiling Service | 53 | Looking for a tiler or a tiling company in Perth? Tell us about your floor, wall or bathroom job and we pass it to a Perth tiler who can quote it. | 146 | Find a Tiler or Tiling Company in Perth for Floors, Walls and Bathrooms |
 | floor-tiling-perth.html | Floor Tiling Perth \| Tile Laying and Tile Repairs | 49 | Floor tiling in Perth: new floors, wall tiling and cracked or drummy tile repairs. Learn what the job involves and get a quote from a Perth tiler. | 146 | Floor Tiling in Perth: Laying, Replacing and Repairing Tiles |
 | bathroom-tiling-perth.html | Bathroom Tiling Perth \| Bathroom Tiler and Waterproofing | 56 | Bathroom tiling in Perth, from full retiles to regrouting. See what a bathroom tiling job involves and get your job quoted by a Perth bathroom tiler. | 149 | Bathroom Tiling in Perth |
 | tiling-cost-perth.html | Tiling Cost Perth \| Tiler Prices per m2, Floors, Bathrooms | 58 | Published Perth figures: $42 to $94 per m2 for a standard floor, $75 to $120 for bathroom work. What is extra, and why two quotes differ. | 137 | Tiling Costs in Perth: What Drives the Price |
@@ -178,6 +178,8 @@ section has no Perth equivalent, so the section was left out rather than filled.
 Review date: 12 September 2027.
 
 ## Sign-off
+
+16 November 2026. Brad approved the Home head change in the Code session ("Approve both", `build/04-copy/proposed-2026-11-16.md` part A): title "Tiler Perth | Find a Tiling Company or Tiling Service", the meta above, and H1 "Find a Tiler or Tiling Company in Perth for Floors, Walls and Bathrooms". The site does not claim to be a tiling company: the wording is "find a". Nav unchanged.
 
 H1s approved by Brad in the phase 3 session, 12 September 2026:
 "Find a Tiler in Perth for Floors, Walls and Bathrooms" and "Floor Tiling in

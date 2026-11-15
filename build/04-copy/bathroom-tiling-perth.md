@@ -1,6 +1,6 @@
 # Bathroom tiling: /bathroom-tiling-perth
 
-Status: APPROVED | v7, Brad, 14 November 2026 ("All 11 rows now"). v6 approved by Brad on 28 October 2026, v5 on 16 October 2026, v4 on 10 October 2026
+Status: APPROVED | v8, Brad, 16 November 2026 ("Approve both"). v7 14 November 2026 ("All 11 rows now"). v6 approved by Brad on 28 October 2026, v5 on 16 October 2026, v4 on 10 October 2026
 
 ## Head
 
@@ -24,6 +24,10 @@ regrouting, splashbacks, and the enquiry form at `#quote`.
 This is the highest-risk page on the site for implied capability. Every
 sentence in the waterproofing section describes what the contractor should do
 and what the homeowner should check, never what we do.
+
+## Draft v8, 16 November 2026
+
+Items 1 to 7 of `build/04-copy/proposed-2026-11-16.md` (Brad, 16 November 2026): six sentences Canberra Tiling had first (its regrouting page, 31 August 2026) and the H2 Perth Brickworks had first are reworded with the same meaning (R15). The H2 "What to ask before you accept a quote" becomes "Questions for a Perth bathroom tiler before you agree to a quote". Head, figures and claims unchanged.
 
 ## Draft v7, 14 November 2026
 

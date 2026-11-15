@@ -114,9 +114,9 @@ window.SITE_CONFIG = {
        figures, no regulatory claims, no standards citations (cannibalisation
        map). Re-check against that map at every revision. */
     home: {
-      metaTitle: "Tiler Perth | Perth Tiling Specialists | Tiling Quotes",
-      metaDescription: "Looking for a tiler in Perth? Tell us about your floor, wall or bathroom tiling job and we will pass it to a Perth tiler who can quote it.",
-      headline: "Find a Tiler in Perth for Floors, Walls and Bathrooms",
+      metaTitle: "Tiler Perth | Find a Tiling Company or Tiling Service",
+      metaDescription: "Looking for a tiler or a tiling company in Perth? Tell us about your floor, wall or bathroom job and we pass it to a Perth tiler who can quote it.",
+      headline: "Find a Tiler or Tiling Company in Perth for Floors, Walls and Bathrooms",
       subheadline: "Perth Tiling Specialists passes your job to a Perth tiler who can quote it. New floors, wall tiling, bathroom retiles, regrouting and tile repairs.",
       ctaText: "Get a tiling quote",
       /* Photo-style, synthetic (Gemini, cropped to 1200x800). No faces, no
@@ -176,7 +176,7 @@ window.SITE_CONFIG = {
           "**Substrate preparation.** Levelling, patching and repairs. It is the most variable stage on a renovation, because what is underneath is not known until the old surface is off. Large format tiles need a flatter floor than small ones, so tile choice can add a levelling stage.",
           "**Waterproofing.** In wet areas the membrane goes on, is detailed at the junctions and the floor waste, and then has to cure before anything is tiled over it.",
           "**Setting out.** Where the first tile goes decides where every cut lands. A straight layout is the simplest, and diagonal and herringbone layouts mean more cuts and more waste.",
-          "**Laying.** The part everyone pictures, and often not the longest.",
+          "**Laying.** What most people imagine the job to be, though it is often not the stage that takes longest.",
           "**Grout and silicone.** Grout in the joints and flexible silicone where walls meet the floor and each other. They are different materials doing different jobs.",
           "**Curing and sealing.** The grout cures before the area is used or sealed."
         ] },
@@ -232,7 +232,7 @@ window.SITE_CONFIG = {
             a: "Usually because they are not pricing the same job. One includes taking up the old floor, one assumes the substrate is flat, one leaves out waterproofing. Give every tiler the same brief and ask for the scope in writing, line by line. Our [cost guide](tiling-cost-perth.html) explains where the published figures come from."
           },
           {
-            q: "How long does a bathroom take to tile?",
+            q: "How long does it take to tile a bathroom in Perth?",
             a: "Laying the tiles is rarely what sets the timetable. Removal, substrate preparation and membrane curing do, and a membrane cannot be tiled over early. Ask how long the bathroom will be out of use, including curing time."
           },
           {
@@ -495,11 +495,11 @@ window.SITE_CONFIG = {
            standard clause number, manufacturer name and price was dropped
            (R2, R9, R12). */
         { type: "h2", text: "Porcelain, ceramic or natural stone" },
-        { type: "p", text: "For most floors, porcelain is the safe default, because it absorbs the least water and wears the best. Ceramic suits walls and light traffic, and natural stone suits anyone happy to seal it and keep resealing it." },
+        { type: "p", text: "Porcelain is the usual choice for a floor: it takes up the least water and stands up best to wear. Ceramic is better kept to walls and rooms with light foot traffic, and natural stone to owners prepared to seal it and reseal it over the years." },
         { type: "p", text: "**Porcelain.** Dense and hard wearing, which is why it is the usual choice for living areas, hallways and entries. It is also harder to cut and drill, and that shows up in the labour on a detailed room." },
-        { type: "p", text: "**Glazed ceramic.** A softer, more absorbent body under a glaze. It is easier to cut, often cheaper, and sold widely as wall tile. Many ceramic wall tiles are not made for foot traffic at all, so check the manufacturer lists a tile as suitable for floors before it goes on one." },
-        { type: "p", text: "**Natural stone.** Marble, limestone, travertine, slate and granite all behave differently, but most are porous and need sealing, then resealing from time to time. Marble and limestone can also be marked by acidic household cleaners. Stone is usually heavier and less uniform than porcelain, which adds time to the laying." },
-        { type: "p", text: "Whatever you choose, have every quote priced on the same tile. Porcelain is slower to cut than ceramic and stone is slower again, so three quotes on three materials will not compare." },
+        { type: "p", text: "**Glazed ceramic.** A glaze over a body that is softer than porcelain and takes up more water. It is easier to cut, often cheaper, and sold widely as wall tile. Plenty of ceramic wall tiles are not rated for walking on, so confirm the manufacturer says a tile suits floors before it is laid on one." },
+        { type: "p", text: "**Natural stone.** Marble, limestone, travertine, slate and granite all behave differently, but most are porous and need sealing, then resealing from time to time. Marble and limestone can also be marked by acidic household cleaners. Stone tends to weigh more and vary more from piece to piece than porcelain, so laying it takes longer." },
+        { type: "p", text: "Whichever material you pick, ask every tiler to price the same tile. Cutting takes longer in porcelain than in ceramic, and longer again in stone, so quotes on three different materials cannot be compared." },
 
         { type: "h2", text: "Tile format, layout and setting out" },
         { type: "p", text: "**Format.** Large format tiles need a flatter substrate than small ones, because any dip in the floor shows up as lippage at the edges. Getting a floor flat enough for a 600 by 600 or larger tile is often the real work in the job." },
@@ -515,7 +515,7 @@ window.SITE_CONFIG = {
         { type: "p", text: "Two decisions made in about a minute at the tile shop, which you then live with for years." },
         { type: "p", text: "**Joint width has to suit the tile.** A tile with a precisely cut edge allows a narrow joint. A tile with a rounded or uneven edge needs a wider one to absorb the variation between tiles, and forcing a narrow joint onto it makes every small difference in size visible. Grout is made for particular joint widths, so the grout and the joint are chosen together." },
         { type: "p", text: "**Movement is a separate question.** A grout joint is not a movement joint. A tiled floor needs flexible movement joints at its edges, and a large floor needs them across the room as well. Without them the movement has to go somewhere, and it turns up years later as tiles lifting along a wall or rising in the middle of the floor. Ask where they are going." },
-        { type: "p", text: "**Colour is a maintenance decision.** A wide contrasting joint makes the grid part of the design, and it also draws the eye to every variation in tile size and every imperfect cut. A tight matching joint reads as one surface. Light cement based grout on a floor shows traffic and staining soonest, because cement grout is porous. Mid tones are more forgiving than either extreme." },
+        { type: "p", text: "**Colour is a maintenance decision.** A broad joint in a contrasting colour turns the grid into a feature, and it also shows up every difference in tile size and every cut that is slightly off. A tight matching joint reads as one surface. Light cement based grout on a floor shows traffic and staining soonest, because cement grout is porous. A mid tone hides more than very light or very dark grout." },
         { type: "p", text: "Cement grout benefits from sealing and epoxy grout does not. The difference, and what regrouting involves, is covered on the [bathroom tiling](bathroom-tiling-perth.html) page." },
 
         { type: "h2", text: "Wall tiling" },
@@ -550,10 +550,10 @@ window.SITE_CONFIG = {
 
         { type: "h2", text: "What goes wrong" },
         { type: "p", text: "Four failures turn up again and again, and all four are decided before the first tile is laid." },
-        { type: "p", text: "**Lipping.** Large format tile laid on a floor that was not levelled for it. It is visible along every joint, permanent, and a trip hazard where it is worst." },
+        { type: "p", text: "**Lipping.** Large format tiles put down on a floor nobody levelled for them. It is visible along every joint, permanent, and a trip hazard where it is worst." },
         { type: "p", text: "**No movement joints.** The failure arrives years later as tiles debonding along a wall or lifting in the middle of the floor, and relaying without addressing it repeats it." },
-        { type: "p", text: "**Setting out from the wrong point.** A sliver of cut tile along the most visible line in the room. It costs nothing to get right at the start and cannot be fixed afterwards." },
-        { type: "p", text: "**Transitions left to the end.** Where tile meets timber, carpet or the next room there is a height difference and an exposed edge. How that is finished, with a trim, a threshold strip or a flush detail built into the levelling, belongs in the quote, not on the last day." },
+        { type: "p", text: "**Setting out from the wrong point.** A sliver of cut tile along the most visible line in the room. Choosing the right starting line costs nothing on day one, and there is no fixing it once the tiles are down." },
+        { type: "p", text: "**Transitions left to the end.** Wherever tile runs into timber, carpet or another room, the two floors sit at different heights and the tile edge is left exposed. How that is finished, with a trim, a threshold strip or a flush detail built into the levelling, belongs in the quote, not on the last day." },
 
         { type: "h2", text: "Older Perth floors" },
         /* VERIFIED 15 Sep 2026 (claim register row 10). Two corrections to the
@@ -593,12 +593,12 @@ window.SITE_CONFIG = {
           { q: "Can new tiles be laid over old floor tiles?", a: "Sometimes. Every existing tile has to be fully bonded and the floor flat, and the extra height has to work at doors and thresholds. A drummy tile under the new floor carries its problem straight through, so the old floor needs tapping across before anyone decides." },
           { q: "How long does it take to tile a floor?", a: "It depends far more on what happens before the tiles go down than on the laying. Taking up an old floor, grinding back adhesive and levelling the substrate can take longer than the tiling, and the grout cannot go in until the adhesive has set. Ask how long the room will be out of use, from removal to the first time you can walk on it." },
           { q: "Can a tiler replace just a few cracked tiles?", a: "Yes, if the problem is contained and there is a tile to match. A single cracked tile is often impact damage, but cracks that run across several tiles or keep coming back usually mean something is moving underneath. If you kept spares from the original job, say so when you enquire." },
-          { q: "What is the difference between porcelain and ceramic tiles?", a: "Water absorption. Porcelain is the denser of the two, which makes it harder wearing and better suited to floors, wet areas and outdoor use. Ceramic has a softer, more absorbent body under a glaze, is easier to cut, and is often sold as wall tile." },
+          { q: "Porcelain or ceramic tiles: how do they differ?", a: "Water absorption. Porcelain is the denser of the two, which makes it harder wearing and better suited to floors, wet areas and outdoor use. Ceramic is a glaze over a softer body that takes up more water, cuts more easily and is commonly sold for walls." },
           { q: "Can floor tiles go on walls, and wall tiles on floors?", a: "Floor tiles usually can go on walls, because a floor rated tile is tougher than a wall needs, but large or heavy tiles need an adhesive and a wall that can hold them. Wall tiles often cannot go on floors, because many glazed ceramic wall tiles are not made for foot traffic. Check the manufacturer rates the tile for floors before you buy." },
-          { q: "Can you tile onto a timber floor?", a: "Usually, but the floor has to be stiff enough that the tiled surface is not being asked to absorb the flex. How the floor is framed, what is over it and whether it needs extra sheeting are the questions, and they are worth settling before the tile is ordered." },
+          { q: "Can you tile onto a timber floor?", a: "In most cases, as long as the floor is rigid enough that the tiles are not left to take up its movement. How the floor is framed, what is over it and whether it needs extra sheeting are the questions, and they are worth settling before the tile is ordered." },
           { q: "Does the floor need levelling before tiling?", a: "It depends how flat the floor is and how flat the tile needs it to be. Large format tile is far less forgiving than small tile, so the same floor can need levelling for one tile and not for another. Nobody knows how much until the old covering is off, so ask whether the quote includes it or provides for it." },
           { q: "What size tile should I use?", a: "Larger tiles read calmer and have less grout to clean, but they need a flatter floor and cost more to lay. Smaller tiles are more forgiving of an uneven floor and give you more joint to maintain. The deciding factor is usually how flat the floor is to start with." },
-          { q: "Does grout colour really matter?", a: "For maintenance, yes. Cement based grout is porous, so light grout on a floor shows traffic and staining soonest. Contrasting grout also draws the eye to every variation in tile size and cut. Mid tones are the forgiving choice, and epoxy holds its colour better than cement based grout without sealing." }
+          { q: "Does grout colour really matter?", a: "For maintenance, yes. Cement based grout is porous, so light grout on a floor shows traffic and staining soonest. A grout colour that contrasts with the tile also shows up every difference in tile size and every cut. Mid tones are the forgiving choice, and epoxy holds its colour better than cement based grout without sealing." }
         ] },
 
         { type: "h2", text: "Get your floor tiling job quoted" },
@@ -778,9 +778,9 @@ window.SITE_CONFIG = {
         { type: "h3", text: "Which job do you actually need" },
         { type: "p", text: "Most people reach regrouting having already tried something that did not work. These are the cases:" },
         { type: "ul", items: [
-          "**The grout is discoloured but intact.** This is a cleaning job, not a regrouting job. Cement grout is porous and picks up soap residue and mineral deposits, and replacing sound grout to fix a stain is spending replacement money on a cleaning problem.",
+          "**The grout is discoloured but intact.** That calls for cleaning, not regrouting. Cement grout is porous and picks up soap residue and mineral deposits, and replacing sound grout to fix a stain is spending replacement money on a cleaning problem.",
           "**The grout is cracked, crumbling or missing in places.** This is regrouting, and the rest of this section is about it.",
-          "**The grout is fine but the corners have cracked.** Very common, and usually a sign the corners were grouted when they should have been siliconed. See below.",
+          "**The flat joints are sound but the corners have split.** Very common, and usually a sign the corners were grouted when they should have been siliconed. See below.",
           "**Damp is showing outside the bathroom.** Stop. Regrouting will not fix it, and doing it first wastes money and time. See the signs of a failed shower below."
         ] },
 
@@ -798,8 +798,8 @@ window.SITE_CONFIG = {
         { type: "p", text: "A full regrout gives a uniform result, and it is the only sensible option when the failure is widespread or when you are changing the grout colour." },
 
         { type: "h3", text: "Cement or epoxy" },
-        { type: "p", text: "Cement based grout is the standard. It is cheaper, easier to work with, comes in a wide colour range and is straightforward to repair later. It is porous, so it stains, and it needs sealing to resist that." },
-        { type: "p", text: "Epoxy grout is non porous, so it resists staining and chemical attack without sealing and holds its colour far better over time. It costs more in both material and labour, because it has a short working time and has to be cleaned off the tile face before it sets. Done badly it leaves a haze on the tiles that is hard to remove. It is worth considering on a shower floor or a splashback, and whether it is worth it across a whole floor is a budget decision." },
+        { type: "p", text: "Cement based grout is the standard. It is cheaper, easier to work with, comes in a wide colour range and is straightforward to repair later. Because it is porous it takes up stains, so it needs a sealer to hold them off." },
+        { type: "p", text: "Epoxy grout is non porous, so it resists staining and chemical attack without sealing and holds its colour far better over time. Expect to pay more for both the product and the time to lay it: it begins to set quickly, and every trace has to come off the tile face before it does. Done badly it leaves a haze on the tiles that is hard to remove. It is worth considering on a shower floor or a splashback, and whether it is worth it across a whole floor is a budget decision." },
 
         { type: "h3", text: "Sealing is not regrouting" },
         { type: "p", text: "The two get quoted in the same conversation and they do different things. Sealing is a penetrating sealer applied to sound cement grout so that it absorbs less water, soap and staining. It is maintenance rather than repair, and it wears, so it is repeated from time to time." },
@@ -818,7 +818,7 @@ window.SITE_CONFIG = {
 
         { type: "h3", text: "Corners should be silicone, not grout" },
         { type: "p", text: "Internal corners, and the junction where the wall meets the floor, are movement joints, and they need a flexible sealant, not a rigid one. Grout in those junctions cracks, and the cracking keeps coming back however many times it is regrouted." },
-        { type: "p", text: "If your grout is failing only in the corners while the flat joints are sound, this is almost certainly why, and the fix is to cut it out and silicone it rather than regrout the whole surface. That is a much smaller job, and worth knowing before you accept a quote for the larger one." },
+        { type: "p", text: "If your grout is failing only in the corners while the flat joints are sound, this is almost certainly why, and the fix is to cut it out and silicone it rather than regrout the whole surface. It is a far smaller job than a full regrout, which is worth knowing before you agree to pay for the bigger one." },
 
         /* Added 8 Oct 2026 (draft v2), for "leaking shower perth" as a section,
            which is what 01-market.md's thesis allows (the SERP itself belongs
@@ -856,7 +856,7 @@ window.SITE_CONFIG = {
         { type: "p", text: "If anything is suspected, the work stops and it gets tested before anything is cut, drilled or sanded. This is not a step to negotiate around, and no reputable tiler will." },
         { type: "p", text: "Older bathrooms also tend to produce more surprises at the removal stage: previous repairs, movement, a substrate that will not take a new floor, or a membrane that was never there in the first place." },
 
-        { type: "h2", text: "What to ask before you accept a quote" },
+        { type: "h2", text: "Questions for a Perth bathroom tiler before you agree to a quote" },
         { type: "ul", items: [
           "What is included, line by line: removal, disposal, preparation, waterproofing, tiling, grout and sealant, making good",
           "What is excluded, particularly tile supply, plumbing, electrical and asbestos testing",
@@ -876,7 +876,7 @@ window.SITE_CONFIG = {
           { q: "Can a shower be retiled without redoing the whole bathroom?", a: "It can be. The shower can be stripped back, rewaterproofed and retiled on its own, provided the new membrane can be joined properly at the edge of the shower and you can live with how the new tiles meet the old. Whether that works in your bathroom depends on how it was built, which is a question for the tiler on site." },
           { q: "Can I use different tiles in the shower and on the rest of the floor?", a: "Yes. Shower floors often use a smaller tile or a mosaic because it sits into the fall to the waste more easily, while the rest of the floor takes a larger format. Ask about slip resistance for the shower floor specifically, and how the change of tile will be finished where the two meet." },
           { q: "Can you regrout over existing grout?", a: "Not properly. Skimming new grout over the old is a common shortcut and it fails, because the new layer is too thin to bond or last. The old grout comes out first. Products exist to refresh grout that is sound but stained without a full rake out, but they are cosmetic and no use on grout that is cracking or letting water through." },
-          { q: "Why does my grout keep cracking in the same corner?", a: "Because the corner is a movement joint and grout is rigid. Internal corners and the wall to floor junction need a flexible sealant, not grout, and the cracking will keep returning however often it is regrouted. Cutting it out and siliconing it is a much smaller job than regrouting the whole surface." },
+          { q: "Why does the grout in one corner keep cracking?", a: "Because the corner is a movement joint and grout is rigid. Internal corners and the wall to floor junction need a flexible sealant, not grout, and the cracking will keep returning however often it is regrouted. Cutting it out and siliconing it is a much smaller job than regrouting the whole surface." },
           { q: "Can I change the colour of my grout?", a: "Yes, but it means a full regrout rather than a patch, because new grout will not match old. A colour coating can sometimes restore sound but stained grout, which is cosmetic only and does nothing for grout that is failing." },
           { q: "Does new grout need sealing?", a: "Cement based grout benefits from sealing once it has cured, and the sealing is repeated from time to time. Epoxy grout is non porous and does not need it." }
         ] },
@@ -1120,15 +1120,15 @@ window.SITE_CONFIG = {
         { type: "p", text: "That is the whole lesson of this page in one table. Figures converge when the scope is defined and scatter when it is not. Tiling is a defined scope. Renovation is not." },
 
         { type: "h2", text: "Why the numbers disagree so much" },
-        { type: "p", text: "Understanding this is worth more than any single figure. The bathroom tiling figures agree with each other and the renovation figures do not, and these are the reasons, roughly in order of how much of the gap each one explains." },
+        { type: "p", text: "These reasons matter more than any one figure on this page. The bathroom tiling figures agree with each other and the renovation figures do not, and these are the reasons, roughly in order of how much of the gap each one explains." },
         { type: "p", text: "**Different scopes wearing the same label.** This is most of it. \"Mid-range bathroom renovation\" is not a defined scope. For one publisher it means new tiles, new vanity, same layout and same plumbing. For another it includes moving the shower, replacing the bath and rewiring. The words are identical and the jobs are not. \"Tiling a bathroom\" leaves far less room to differ, which is why those figures land within a few thousand dollars of each other." },
         { type: "p", text: "**Who is writing, and about whose customers.** A tradie marketplace reports what the jobs booked through it cost, and small jobs book more easily online than large ones, so its average sits low. A renovation company quoting full turnkey projects reports the customers who reach it, and its floor sits above the marketplace's ceiling. Neither is wrong about its own book." },
         /* [VERIFY] resolved: $126 cost guide site; $50 to $90 from the Perth
            supplier and the Perth tiler, Section 2. */
         { type: "p", text: "**Some cost pages are not built from jobs at all.** Programmatic cost guide sites publish a figure for every city and every trade. The Perth number and the Adelaide number are often generated by the same process, adjusted by a factor. They can also move between one month and the next: between our September and October 2026 checks, the cost guide site quoted on this page moved its standard floor rate from $37 to $42 per square metre and its hourly rate from $126 to $52 to $105." },
-        { type: "p", text: "**Fixtures move the total more than tiling does.** A change of tapware, a frameless screen, a stone top or a freestanding bath can move a bathroom total by thousands without changing the tiling scope by a square metre. Two quotes for the same tiling work can be $10,000 apart on fixtures alone." },
+        { type: "p", text: "**Fixtures shift the total more than the tiling does.** A change of tapware, a frameless screen, a stone top or a freestanding bath can move a bathroom total by thousands without changing the tiling scope by a square metre. Two quotes for the same tiling work can be $10,000 apart on fixtures alone." },
         { type: "p", text: "**Averages hide the shape of the distribution.** A single average across budget refreshes and western suburbs rebuilds describes almost nobody's actual bathroom." },
-        { type: "p", text: "**What to do with that.** Stop looking for the right number for a bathroom renovation, because there is not one. Break your job into defined scopes, price each one, and add them up. The bathroom tiling figures above show that a defined scope produces a usable number even from unrelated sources. It is also exactly what you should ask a tiler to give you in writing, as set out under how to get a quote you can rely on, below." },
+        { type: "p", text: "**What to do with that.** Stop looking for the right number for a bathroom renovation, because there is not one. Break your job into defined scopes, price each one, and add them up. The bathroom tiling figures above show that a defined scope produces a usable number even from unrelated sources. It is also exactly what you should ask a tiler to give you in writing, as set out under getting a Perth tiling quote you can compare, below." },
         /* TODO (Brad): "labour is roughly half the job" is a Canberra line. No
            Perth published source for it in the figures file. Dropped from this
            section rather than carried across unsourced. */
@@ -1203,7 +1203,7 @@ window.SITE_CONFIG = {
         { type: "p", text: "**Making good.** Paint, cornice, door adjustment and the skirting that did not survive the demolition." },
         { type: "p", text: "**Margin and GST.** A quote that looks 10 per cent cheaper than the others is sometimes a quote excluding GST." },
 
-        { type: "h2", text: "How to get a quote you can rely on" },
+        { type: "h2", text: "Getting a Perth tiling quote you can compare" },
         { type: "p", text: "The goal is not the lowest number. It is quotes that describe the same job." },
         { type: "h3", text: "Give every quoter the same brief" },
         { type: "p", text: "Same room, same measurements, same tile, same scope. If one tiler prices a full retile and another prices tiling over the existing floor, the difference between the quotes tells you nothing." },
@@ -1252,9 +1252,9 @@ window.SITE_CONFIG = {
         /* Canberra pattern. Advice only, no new figures: the one price below
            is the slab figure already given under What makes Perth different. */
         { type: "h2", text: "Budgeting sensibly" },
-        { type: "p", text: "**Hold a contingency.** Something almost always turns up when the old tiles come up. A contingency is the difference between a variation being an inconvenience and being a crisis." },
-        { type: "p", text: "**Understand what the cheapest quote is cheaper at.** Sometimes lower overhead. More often a narrower scope, less preparation, an assumption that becomes a variation later, or a price that excludes GST." },
-        { type: "p", text: "**Spend where failure is expensive.** Waterproofing and substrate preparation are hidden once the tiles go down, and putting either right means taking the finished surface off. Tile is visible and replaceable. If the budget has to give, give on the tile." },
+        { type: "p", text: "**Hold a contingency.** Something almost always turns up when the old tiles come up. Money set aside for it is what turns a variation from a crisis into an inconvenience." },
+        { type: "p", text: "**Find out where the cheapest quote saves its money.** Sometimes lower overhead. More often a narrower scope, less preparation, an assumption that becomes a variation later, or a price that excludes GST." },
+        { type: "p", text: "**Spend where failure is expensive.** Waterproofing and substrate preparation are hidden once the tiles go down, and putting either right means taking the finished surface off. Tile is visible and replaceable. If something has to come out of the budget, take it out of the tile." },
         { type: "p", text: "**Keep the plumbing where it is.** On a slab, moving a shower, vanity or floor waste means cutting the slab before anything else happens, at $2,000 to $6,000 per plumbing point according to a Perth supplier. Keeping the layout frees that money for everything else." },
 
         { type: "h2", text: "Nothing on this page replaces an on-site quote" },
@@ -1281,7 +1281,7 @@ window.SITE_CONFIG = {
         /* Form added 28 Oct 2026 (v7): the page carried most of the site's
            impressions and sent enquiries to /about#quote. The heading and
            paragraph were the CTA band's ctaHeading/ctaBody. */
-        { type: "h2", text: "Working out a budget for a Perth tiling job" },
+        { type: "h2", text: "Budgeting for a tiling job in Perth" },
         { type: "p", text: "Tell us the room, roughly the area, and what is there now. We will pass it to a Perth tiler who can quote it, and the tiler sets their own price." },
         { type: "form" }
       ]

@@ -1,15 +1,15 @@
 # Home: /
 
-Status: APPROVED | v5, Brad, 14 November 2026 ("All 11 rows now"). v4 approved by Brad on 28 October 2026, v3 on 16 October 2026, v2 on 10 October 2026
+Status: APPROVED | v6, Brad, 16 November 2026 ("Approve both"). v5 14 November 2026 ("All 11 rows now"). v4 approved by Brad on 28 October 2026, v3 on 16 October 2026, v2 on 10 October 2026
 
 ## Head
 
 | field | value |
 |---|---|
 | file | index.html |
-| title | Tiler Perth \| Perth Tiling Specialists \| Tiling Quotes |
-| meta | Looking for a tiler in Perth? Tell us about your floor, wall or bathroom tiling job and we will pass it to a Perth tiler who can quote it. |
-| h1 | Find a Tiler in Perth for Floors, Walls and Bathrooms |
+| title | Tiler Perth \| Find a Tiling Company or Tiling Service |
+| meta | Looking for a tiler or a tiling company in Perth? Tell us about your floor, wall or bathroom job and we pass it to a Perth tiler who can quote it. |
+| h1 | Find a Tiler or Tiling Company in Perth for Floors, Walls and Bathrooms |
 
 ## Blocks
 
@@ -21,6 +21,10 @@ committed. The zip and the scratchpad are both gone. `config.js`
 Structure as shipped: lead, a routing block ("Start with what you actually
 need") covering the three situations a reader is in, how the site works, what
 we can get quoted, FAQs about tiling jobs, and the enquiry form at `#quote`.
+
+## Draft v6, 16 November 2026
+
+Part A and items 20 and 21 of `build/04-copy/proposed-2026-11-16.md` (Brad, 16 November 2026). Title, meta and H1 add tiling company and tiling service searches (140, 140 and 70 a month, national estimates) behind tiler perth, worded "find a" so the site does not claim to tile; the meta moves to the present tense (R11). Two sentences shared with Canberra Tiling, which had them first, are reworded with the same meaning: the "Laying" step and the bathroom-time FAQ question. The plan's Head table is re-signed with it. No figure or claim changed.
 
 ## Draft v5, 14 November 2026
 

@@ -1,6 +1,6 @@
 # Cost guide: /tiling-cost-perth
 
-Status: APPROVED | v9, Brad, 14 November 2026 ("All 11 rows now"). v8 approved by Brad on 29 October 2026, v7 on 28 October 2026, v6 on 16 October 2026, v5 and v4 on 10 October 2026
+Status: APPROVED | v10, Brad, 16 November 2026 ("Approve both"). v9 14 November 2026 ("All 11 rows now"). v8 approved by Brad on 29 October 2026, v7 on 28 October 2026, v6 on 16 October 2026, v5 and v4 on 10 October 2026
 
 ## Head
 
@@ -21,6 +21,12 @@ by side with their publisher types, why whole-renovation figures diverge while
 tiling-only figures converge, scope decomposition, budgeting sensibly, how to
 get a quote you can rely on, contract rights and the deposit cap, FAQs, and a
 CTA band. No form on this page: its quote links point at `/about#quote`.
+
+## Draft v10, 16 November 2026
+
+Items 22 to 28 of `build/04-copy/proposed-2026-11-16.md` (Brad, 16 November 2026): seven sentences Canberra Tiling's cost guide had first (31 August 2026) are reworded with the same meaning (R15). Two H2s change: "How to get a quote you can rely on" becomes "Getting a Perth tiling quote you can compare" (and the paragraph that points to it), and "Working out a budget for a Perth tiling job" becomes "Budgeting for a tiling job in Perth". No figure changed.
+
+Plan Phase 2's Perth item 2 (move the floor and bathroom cost H2s to the service pages) was not done, by Brad's decision of 16 November 2026: every cost search already lands on this page, which v9 built for them, and this page owns every cost figure (locked decision below). Judge v9 in Search Console first.
 
 ## Draft v9, 14 November 2026
 

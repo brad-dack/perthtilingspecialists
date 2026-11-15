@@ -1,6 +1,6 @@
 # Floor tiling: /floor-tiling-perth
 
-Status: APPROVED | v6, Brad, 14 November 2026 ("All 11 rows now"). v5 approved by Brad on 28 October 2026, v4 on 10 October 2026
+Status: APPROVED | v7, Brad, 16 November 2026 ("Approve both"). v6 14 November 2026 ("All 11 rows now"). v5 approved by Brad on 28 October 2026, v4 on 10 October 2026
 
 ## Head
 
@@ -20,6 +20,10 @@ Structure as shipped: lead, what the page covers, substrate and why it drives
 the cost, setting out, AS 3958:2023, wall tiling outside wet areas, cracked,
 loose and drummy tiles with the drummy tile diagram, asbestos in older homes,
 and the enquiry form at `#quote`.
+
+## Draft v7, 16 November 2026
+
+Items 8 to 19 of `build/04-copy/proposed-2026-11-16.md` (Brad, 16 November 2026): 16 sentences that Canberra Tiling had first (its floor page, 3 September and 8 October 2026) are reworded with the same meaning, so every sentence on this page is written for this site (R15). Head, headings, figures and claims unchanged. Sentence check against all six sites' built pages: 0 shared.
 
 ## Draft v6, 14 November 2026
 
