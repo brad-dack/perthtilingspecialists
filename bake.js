@@ -18,7 +18,14 @@
    files. Nothing runs automatically — the deployed site is plain static
    files with no pipeline. Plain Node, no dependencies.
 ============================================================================= */
+/* Engine version (plan C8). Bump it on every template engine change, so
+   sync-engine.js and the <meta name="build"> tag on every page show which
+   sites run which engine. Format YYYY.MM.DD, with -2, -3 for later same-day
+   changes. */
+const ENGINE_VERSION = "2026.11.16";
+
 const fs = require("fs");
+const crypto = require("crypto");
 const path = require("path");
 
 global.window = {};
@@ -175,6 +182,34 @@ const faqSchema = faqs => ({
 const faqsFromBlocks = blocks =>
   (blocks || []).filter(b => b.type === "faqs").flatMap(b => b.items);
 
+/* Content pages: every services[] page and every guides[] page. Both are
+   ranking pages: both get the default quote form (C1), the cross-site
+   duplicate check (C2), nav and footer links, and the head checks. Use
+   cfg.services alone only where the code means jobs a customer books (the
+   home services grid, the job picker, area pages). Plan C3, 15 Nov 2026. */
+const contentPages = () => (cfg.services || []).concat(cfg.guides || []);
+
+/* Article schema for guides[] (cost guides, checklists, explainers): a guide
+   is not a Service. Ported from Perth Limestone's guide type. The author is a
+   Person only when the guide names a real one (guide.author); otherwise it is
+   the organisation itself, typed as the organisation, never a Person carrying
+   the business name (the Limestone hygiene item in the 14 Nov plan). */
+const articleSchema = (guide, canonical) => {
+  const org = { "@type": schemaType(), "name": cfg.business.name, "url": cfg.domain + "/" };
+  const s = {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": guide.headline,
+    "description": guide.metaDescription,
+    "url": canonical,
+    "author": guide.author ? { "@type": "Person", "name": guide.author } : org,
+    "publisher": org
+  };
+  if (guide.datePublished) s.datePublished = guide.datePublished;
+  if (guide.dateModified || guide.datePublished) s.dateModified = guide.dateModified || guide.datePublished;
+  return s;
+};
+
 const serviceSchema = (svc, canonical) => {
   const s = {
     "@context": "https://schema.org",
@@ -205,17 +240,22 @@ const breadcrumbSchema = (name, canonical) => ({
 
 /* ---------- page templates ----------------------------------------------- */
 
-/* Extensionless public URLs. The routes for this build are /floor-tiling-perth,
-   /about and so on, not the .html form. GitHub Pages serves /about.html at
-   /about with a 200 (no redirect), so declaring the extensionless path in
-   every canonical, sitemap <loc>, schema url and internal href is safe here
-   and matches the approved routes. Ported from Canberra Tiling (9fc8142),
-   where Cloudflare Workers forced the same scheme. See README "Divergence
-   from the template". */
-const pathFor = file =>
+/* Public URLs. Default (cfg.cleanUrls false): the .html form, as the template
+   always shipped. With cfg.cleanUrls true the routes are extensionless
+   (/about, /kitchen-renovations-cairns): GitHub Pages serves /about.html at
+   /about with a 200 and no redirect, so declaring the extensionless path in
+   every canonical, sitemap <loc>, schema url and internal href is safe, and
+   it matches routes approved without .html. Config copy links to pages by
+   filename either way, so the target stays greppable against what is on
+   disk. Ported from Canberra Tiling and Perth Tiling Specialists, then made
+   optional in the template (T30, Cairns Cabinet Makers). */
+const cleanPath = file =>
   file === "index.html" ? "/" : "/" + file.replace(/\.html$/, "");
+const pathFor = file => cfg.cleanUrls ? cleanPath(file) : file;
 
-const canonicalFor = file => cfg.domain + pathFor(file);
+const canonicalFor = file => cfg.domain + (cfg.cleanUrls
+  ? cleanPath(file)
+  : "/" + (file === "index.html" ? "" : file));
 
 /* Mobile nav without JavaScript. Below the 1024px collapse point the nav is
    hidden behind .nav-toggle, whose click handler lives in main.js, so with
@@ -240,6 +280,7 @@ function head({ title, description, file, faqs, extraSchemas }) {
   return [
     '  <meta charset="utf-8">',
     '  <meta name="viewport" content="width=device-width, initial-scale=1">',
+    '  <meta name="build" content="' + ENGINE_VERSION + '">',
     "  <title>" + esc(title) + "</title>",
     '  <meta name="description" content="' + esc(description) + '">',
     '  <meta name="theme-color" content="' + cfg.brand.color + '">',
@@ -331,6 +372,8 @@ const UI = {
   faqPreviewTitle: "Common Questions",
   faqSeeAll: "See all questions",
   serviceDetails: "Pricing &amp; details",
+  relatedTitle: "Related pages",
+  guideDetails: "Read the guide",
   ctaBandTitle: "Ready to get started?",
   callLabel: "Call",
   orText: "or",
@@ -560,6 +603,7 @@ const renderBlocks = blocks => (blocks || []).map(blockHtml).join("");
 /* ---------- shared sections --------------------------------------------- */
 
 function howItWorksSection(compact) {
+  if (!cfg.howItWorks || !cfg.howItWorks.length) return "";
   const steps = (cfg.howItWorks || []).map((s, i) => {
     const badge = s.icon && iconSvg(s.icon)
       ? '<span class="step-num" aria-hidden="true">' + iconSvg(s.icon) + "</span>" +
@@ -576,14 +620,16 @@ function howItWorksSection(compact) {
 /* heading/body are OPTIONAL per-page overrides (each service/page entry can
    set ctaHeading/ctaBody) - falls back to the generic sitewide copy when a
    page doesn't specify its own. Ported from Canberra Tiling.
-   The generic line says "send an enquiry online", not the template's
-   "request your free quote online": this site does not quote, and no draft
-   says the tiler's quote is free. */
+   The generic line's action defaults to the template's "request your free
+   quote online". A build whose business does not quote (a referral site) sets
+   cfg.contact.ctaBandAction, for example "send an enquiry online", so the
+   engine never promises a free quote the business cannot give. */
 function ctaBand(ctaText, heading, body) {
+  const action = (cfg.contact && cfg.contact.ctaBandAction) || "request your free quote online";
   const phoneLine = hasPhone()
     ? UI.callLabel + ' <a href="' + telHref() + '">' + esc(cfg.business.phoneDisplay) +
-      "</a> " + UI.orText + " send an enquiry online."
-    : "Send an enquiry online.";
+      "</a> " + UI.orText + " " + action + "."
+    : action.charAt(0).toUpperCase() + action.slice(1) + ".";
   return '<section class="cta-band"><div class="container">' +
     "<h2>" + esc(heading || UI.ctaBandTitle) + "</h2><p>" + richText(body || "") + (body ? "" : phoneLine) + "</p>" +
     quoteButtonHtml(ctaText, "btn-invert") + callButtonHtml("btn-invert") + "</div></section>";
@@ -611,12 +657,17 @@ function photosSection() {
     '</h2><div class="grid-3">' + items + "</div></div></section>";
 }
 
+/* Cards for services and (in the related row) guides. A guide may have no
+   shortDescription, so the card falls back to its meta description, and its
+   link reads as a guide rather than "Pricing & details". */
 function serviceCards(services) {
+  const guides = new Set(cfg.guides || []);
   return services.map(s =>
     '<article class="card">' +
       '<h3><a href="' + esc(pathFor(s.page)) + '">' + esc(s.name) + "</a></h3>" +
-      "<p>" + esc(s.shortDescription) + "</p>" +
-      '<a class="card-link" href="' + esc(pathFor(s.page)) + '">' + UI.serviceDetails + " &rarr;</a>" +
+      "<p>" + esc(s.shortDescription || s.metaDescription || "") + "</p>" +
+      '<a class="card-link" href="' + esc(pathFor(s.page)) + '">' +
+        (guides.has(s) ? UI.guideDetails : UI.serviceDetails) + " &rarr;</a>" +
     "</article>"
   ).join("");
 }
@@ -640,20 +691,34 @@ function faqsSection() {
 /* #site-header is position:sticky, so filling it from JS after first paint
    pushes the whole page down — a layout shift on every page. The nav toggle's
    click handler is still wired by main.js; only the markup is baked. */
-/* Nav is Home, then every services[] page in config order, then About:
-   "Home / Floor Tiling / Bathroom Tiling / Cost Guide / About" on this build.
-   Every link is a real page, no dropdown, no anchor links, and no /services
-   route (there is no services index page). Privacy is footer only. */
+/* Two navs. Default: the template's Home, Services (the home page's services
+   grid) and Contact (About). With cfg.navFromServices true: Home, then every
+   services[] page in config order, then About, every link a real page, no
+   dropdown, no anchor link, no /services route; the footer is a single Pages
+   column mirroring the nav plus Privacy. Ported from Perth Tiling Specialists
+   (five items) and used by Cairns Cabinet Makers (three). */
 function navLinks() {
   return [{ file: "index.html", label: "Home" }]
-    .concat(cfg.services.map(s => ({ file: s.page, label: s.name })))
+    .concat(contentPages().map(s => ({ file: s.page, label: s.name })))
     .concat([{ file: "about.html", label: "About" }]);
 }
 
 function headerHtml(file) {
-  const nav = navLinks().map(l =>
-    "<li><a" + (l.file === file ? ' class="active" aria-current="page"' : "") +
-    ' href="' + esc(pathFor(l.file)) + '">' + esc(l.label) + "</a></li>").join("");
+  let nav;
+  if (cfg.navFromServices) {
+    nav = navLinks().map(l =>
+      "<li><a" + (l.file === file ? ' class="active" aria-current="page"' : "") +
+      ' href="' + esc(pathFor(l.file)) + '">' + esc(l.label) + "</a></li>").join("");
+  } else {
+    const links = [
+      { href: "index.html", label: "Home" },
+      { href: "index.html#services", label: "Services" },
+      { href: "about.html", label: "Contact" }
+    ];
+    nav = links.map(l =>
+      "<li><a" + (l.href === file ? ' class="active"' : "") +
+      ' href="' + l.href + '">' + l.label + "</a></li>").join("");
+  }
   const navPhone = hasPhone()
     ? '<a class="btn btn-primary nav-phone" href="' + telHref() + '">' +
       UI.callLabel + " " + esc(cfg.business.phoneDisplay) + "</a>"
@@ -670,14 +735,41 @@ function headerHtml(file) {
     "</div>";
 }
 
+/* Licence line (QBCC Act s54): only when a licensed renter's name and number
+   are both set. Empty config renders nothing, so a pre-renter site shows no
+   licence text. */
+const hasLicence = () => !!(cfg.licence && cfg.licence.holder && cfg.licence.number);
+function licenceHtml() {
+  if (hasLicence()) {
+    return '<p class="footer-licence">' + esc(cfg.licence.holder) +
+      ", licensed under the QBCC Act. Licence number " + esc(cfg.licence.number) + ".</p>";
+  }
+  const pre = cfg.licence && cfg.licence.required && cfg.licence.preRenterStatement;
+  return pre ? '<p class="footer-licence">' + esc(pre) + "</p>" : "";
+}
+
 /* Baked so the footer's links to every service page are crawlable without
    JS — on a small site that internal link block is a meaningful share of the
    internal linking. */
 function footerHtml() {
-  /* One "Pages" column mirroring the nav, plus Privacy. The template's
-     separate "Our Services" column would list the cost guide as a service. */
+  /* cfg.navFromServices: one "Pages" column mirroring the nav, plus Privacy
+     (a separate "Our Services" column would list a non-job page as a service).
+     Default: the template's two columns. */
   const pageLinks = navLinks().concat([{ file: "privacy.html", label: "Privacy Policy" }]).map(l =>
     '<li><a href="' + esc(pathFor(l.file)) + '">' + esc(l.label) + "</a></li>").join("");
+  const serviceLinks = cfg.services.map(s =>
+    '<li><a href="' + esc(pathFor(s.page)) + '">' + esc(s.name) + "</a></li>").join("");
+  const guideLinks = (cfg.guides || []).map(g =>
+    '<li><a href="' + esc(pathFor(g.page)) + '">' + esc(g.name) + "</a></li>").join("");
+  const columns = cfg.navFromServices
+    ? '<div><p class="footer-title">Pages</p><ul>' + pageLinks + "</ul></div>"
+    : '<div><p class="footer-title">' + UI.services + "</p><ul>" + serviceLinks + "</ul></div>" +
+      (guideLinks ? '<div><p class="footer-title">Guides</p><ul>' + guideLinks + "</ul></div>" : "") +
+      '<div><p class="footer-title">Pages</p><ul>' +
+        '<li><a href="' + pathFor("index.html") + '">Home</a></li>' +
+        '<li><a href="' + pathFor("about.html") + '">About &amp; Contact</a></li>' +
+        '<li><a href="' + pathFor("privacy.html") + '">Privacy Policy</a></li>' +
+      "</ul></div>";
 
   const contactLines = [];
   if (hasPhone()) contactLines.push('<a href="' + telHref() + '">' + esc(cfg.business.phoneDisplay) + "</a>");
@@ -692,12 +784,13 @@ function footerHtml() {
         (contactLines.length ? "<p>" + contactLines.join("<br>") + "</p>" : "") +
         (detailLines.length ? "<p>" + detailLines.join("<br>") + "</p>" : "") +
       "</div>" +
-      '<div><p class="footer-title">Pages</p><ul>' + pageLinks + "</ul></div>" +
+      columns +
     "</div>" +
     '<div class="container footer-bottom">' +
       "<p>&copy; " + new Date().getFullYear() + " " + esc(cfg.business.name) +
       (cfg.business.city ? ". Serving " + esc(cfg.business.city) + ", " + esc(cfg.business.state) + "." : ".") +
       "</p>" +
+      licenceHtml() +
     "</div>";
 }
 
@@ -738,26 +831,67 @@ const pageHeadMain = (headline, contentHtml) => `    <section class="page-head">
     </section>
     <div id="page-content">${contentHtml}</div>`;
 
-/* Home renders from cfg.pages.home.blocks - the same block system as every
-   other page - rather than the template's services-grid/how-it-works/FAQ
-   preview scaffolding. This build's homepage is long-form, message-matched
-   copy with its own How it works, routing and FAQ sections. Ported from
-   Canberra Tiling. */
+/* Home renders from cfg.pages.home.blocks when it has them: the same block
+   system as every other page, for a long-form, message-matched home page with
+   its own routing, process and FAQ sections. Without blocks, the template's
+   stock home (services grid, how it works, testimonials, FAQ preview).
+   Ported from Canberra Tiling. */
 function homeContentHtml() {
   const p = cfg.pages.home;
-  return '<section class="section"><div class="container narrow prose">' +
-      renderBlocks(p.blocks) +
-    "</div></section>" +
-    areasSection() + testimonialsSection() +
+  if (p.blocks) {
+    return '<section class="section"><div class="container narrow prose">' +
+        renderBlocks(p.blocks) +
+      "</div></section>" +
+      areasSection() + testimonialsSection() +
+      ctaBand(p.ctaText, p.ctaHeading, p.ctaBody);
+  }
+  const faqPreview = (cfg.about.faqs || []).slice(0, cfg.faqPreviewCount || 3);
+  const faqSection = faqPreview.length
+    ? '<section class="section section-alt"><div class="container narrow">' +
+        "<h2>" + UI.faqPreviewTitle + "</h2>" + faqItems(faqPreview) +
+        '<p class="center"><a class="text-link" href="' + pathFor("about.html") + '#faqs">' + UI.faqSeeAll + " &rarr;</a></p>" +
+      "</div></section>"
+    : "";
+  return '<section class="section" id="services"><div class="container">' +
+      "<h2>" + UI.services + '</h2><div class="grid-3">' + serviceCards(cfg.services) + "</div></div></section>" +
+    areasSection() + howItWorksSection(false) + testimonialsSection() + faqSection +
     ctaBand(p.ctaText, p.ctaHeading, p.ctaBody);
 }
 
-/* No extra centred CTA button and no compact How it works strip after the
-   blocks: each draft ends with its own quote section. Ported from Canberra. */
+/* Every services[] page (service pages and guide pages alike: guides are
+   services[] entries until a separate guide type exists) carries the quote
+   form. A page whose blocks place a form keeps it where the copy put it. A
+   page whose blocks place none gets a default form block, headed with
+   contact.formHeadline, placed before the page's first FAQ block (or at the
+   end when it has none). Canberra Tile Layers ran its first eight weeks with
+   no form off the contact page, which is why this is a default rather than
+   an opt-in. There is no opt-out: --check fails a services[] page whose baked
+   HTML has no quote form (plan C1, 14 Nov 2026). */
+function serviceBlocks(svc) {
+  const blocks = svc.blocks || [];
+  if (blocksHaveForm(blocks)) return blocks;
+  const form = { type: "form", heading: cfg.contact.formHeadline };
+  const at = blocks.findIndex(b => b.type === "faqs");
+  return at === -1 ? blocks.concat([form]) : blocks.slice(0, at).concat([form], blocks.slice(at));
+}
+
+/* Related pages (plan C5): an optional `related: ["page.html", ...]` on a
+   service or guide renders as a card row under the content, so related jobs
+   and guides link to each other. These links are extra: --check still counts
+   only in-copy links (links inside blocks) toward each page's inbound total. */
+function relatedSection(svc) {
+  const byPage = new Map(contentPages().map(s => [s.page, s]));
+  const items = (svc.related || []).map(f => byPage.get(f)).filter(Boolean);
+  if (!items.length) return "";
+  return '<section class="section section-alt related"><div class="container"><h2>' + UI.relatedTitle +
+    '</h2><div class="grid-3">' + serviceCards(items) + "</div></div></section>";
+}
+
 function serviceContentHtml(svc) {
   return '<section class="section"><div class="container narrow prose">' +
-      renderBlocks(svc.blocks) +
+      renderBlocks(serviceBlocks(svc)) +
     "</div></section>" +
+    relatedSection(svc) +
     testimonialsSection() + ctaBand(svc.ctaText, svc.ctaHeading, svc.ctaBody);
 }
 
@@ -785,18 +919,31 @@ function areaContentHtml(area) {
     ctaBand(area.ctaText || cfg.pages.home.ctaText);
 }
 
-/* about/privacy render from their own cfg.pages.X.blocks array - the same
-   block system as services - rather than the template's hardcoded English,
-   which described a different form and a different data flow than this
-   build's drafts (ported from Canberra Tiling). About keeps the template's
-   quote section below the blocks: contact is a section of About on this
-   build, not a page, and About's own "#quote" link targets it. The
-   template's auto-generated contact lines are dropped, because the About
-   draft carries its own Contact block. */
+/* About renders from pages.about.blocks when it has them, then the engine's
+   own quote section; the template's auto-generated contact lines are dropped
+   because the blocks carry their own contact section. Without blocks, the
+   template's stock About. */
 function aboutContentHtml() {
-  return '<section class="section"><div class="container narrow prose">' +
-      renderBlocks(cfg.pages.about.blocks) +
-    "</div></section>" +
+  const ab = cfg.pages.about;
+  let top;
+  if (ab.blocks) {
+    top = '<section class="section"><div class="container narrow prose">' +
+        renderBlocks(ab.blocks) +
+      "</div></section>";
+  } else {
+    const contactLines = [];
+    if (hasPhone()) contactLines.push("<strong>" + UI.callLabel + ":</strong> " +
+      '<a href="' + telHref() + '">' + esc(cfg.business.phoneDisplay) + "</a>");
+    if (hasEmail()) contactLines.push("<strong>Email:</strong> " +
+      '<a href="mailto:' + esc(cfg.business.email) + '">' + esc(cfg.business.email) + "</a>");
+    if (cfg.business.serviceArea) contactLines.push("<strong>" + UI.serviceAreaLabel + ":</strong> " + esc(cfg.business.serviceArea));
+    if (hasHours()) contactLines.push("<strong>" + UI.hoursLabel + ":</strong> " + esc(cfg.business.hours));
+    top = '<section class="section"><div class="container narrow">' +
+        cfg.about.paragraphs.map(t => '<p class="lead">' + richText(t) + "</p>").join("") +
+        (contactLines.length ? '<p class="contact-lines">' + contactLines.join("<br>") + "</p>" : "") +
+      "</div></section>";
+  }
+  return top +
     photosSection() +
     '<section class="section section-alt" id="quote"><div class="container narrow">' +
       "<h2>" + esc(cfg.contact.formHeadline) + "</h2>" +
@@ -810,11 +957,39 @@ function aboutContentHtml() {
 }
 
 
+/* Privacy renders from pages.privacy.blocks when it has them, under a "Last
+   updated" line. The template's stock text describes a three-field form and
+   "We don't record calls", which is the wrong data flow for a referral site
+   that records voicemail; only use the stock text where it is true. */
 function privacyContentHtml() {
+  const bp = cfg.pages.privacy;
+  if (bp.blocks) {
+    return '<section class="section"><div class="container narrow prose">' +
+        "<p><em>Last updated: " + esc(bp.lastUpdated) + "</em></p>" +
+        renderBlocks(bp.blocks) +
+      "</div></section>";
+  }
   const p = cfg.pages.privacy;
+  const name = esc(cfg.business.name);
   return '<section class="section"><div class="container narrow prose">' +
       "<p><em>Last updated: " + esc(p.lastUpdated) + "</em></p>" +
-      renderBlocks(p.blocks) +
+      "<h2>What this website collects</h2>" +
+      "<p>When you use the quote form on this site, we collect three things from you: your <strong>name</strong>, your <strong>phone number</strong>, and the <strong>service you need</strong>. The form has no other fields. The page the enquiry was sent from, the first page you viewed, and the referring website (if any) are recorded with the enquiry to show which pages produce enquiries.</p>" +
+      "<h2>How it's used</h2>" +
+      "<p>Your details are used for one purpose: to contact you about your quote request. They are not sold, shared with advertisers, or added to any marketing list.</p>" +
+      "<h2>Who processes the form</h2>" +
+      "<p>The form is delivered directly to our own systems for handling enquiries. A free security check (Cloudflare Turnstile) runs in the background to filter out automated spam submissions before your enquiry reaches us.</p>" +
+      "<h2>Analytics</h2>" +
+      "<p>This site may use Google Analytics to understand how visitors find and use it (for example, which pages are viewed). Google Analytics uses cookies and collects anonymous usage data such as your general location and device type. It does not see anything you type into the quote form.</p>" +
+      "<h2>Phone calls</h2>" +
+      "<p>If you call the number on this site, standard call records apply. We don't record calls.</p>" +
+      "<h2>Your choices</h2>" +
+      "<p>If you'd like the details you submitted to be deleted, call " +
+      '<a href="' + telHref() + '">' + esc(cfg.business.phoneDisplay) + "</a> or email " +
+      '<a href="mailto:' + esc(cfg.business.email) + '">' + esc(cfg.business.email) + "</a> and ask &mdash; they'll be removed.</p>" +
+      "<h2>Contact</h2>" +
+      "<p>Questions about this policy can be sent to " + name + " at " +
+      '<a href="mailto:' + esc(cfg.business.email) + '">' + esc(cfg.business.email) + "</a>.</p>" +
     "</div></section>";
 }
 
@@ -852,21 +1027,39 @@ function buildPages() {
     "index.html")]);
 
   for (const svc of cfg.services) {
-    pageHasForm = blocksHaveForm(svc.blocks);
+    pageHasForm = blocksHaveForm(serviceBlocks(svc)); // always true: see serviceBlocks
     files.push([svc.page, page("service",
       head({
         title: svc.metaTitle, description: svc.metaDescription, file: svc.page,
         faqs: faqsFromBlocks(svc.blocks),
-        /* No Service schema until a renter is signed (14 Nov 2026): it named
-           this business as the provider of "Bathroom Tiling", which About
-           says it does not do, and it typed the cost guide as a service.
-           serviceSchema() is kept for when a renter's details exist. */
+        /* schema.serviceSchema: false leaves the Service type off. Perth Tiling
+           Specialists dropped it on 14 Nov 2026: it named the site as the
+           provider of work its About page says it does not do. Default on,
+           so sites that have it keep it. Backported 16 Nov 2026. */
         extraSchemas: [
+          ...(cfg.schema.serviceSchema === false ? [] : [serviceSchema(svc, canonicalFor(svc.page))]),
           breadcrumbSchema(svc.name, canonicalFor(svc.page))
         ]
       }),
       heroMain(svc, svc.image, serviceContentHtml(svc)),
       svc.page)]);
+  }
+
+  /* Guides render like service pages (hero, blocks, default form) but carry
+     Article schema, not Service. Plan C3. */
+  for (const guide of cfg.guides || []) {
+    pageHasForm = blocksHaveForm(serviceBlocks(guide)); // always true
+    files.push([guide.page, page("guide",
+      head({
+        title: guide.metaTitle, description: guide.metaDescription, file: guide.page,
+        faqs: faqsFromBlocks(guide.blocks),
+        extraSchemas: [
+          articleSchema(guide, canonicalFor(guide.page)),
+          breadcrumbSchema(guide.name, canonicalFor(guide.page))
+        ]
+      }),
+      heroMain(guide, guide.image, serviceContentHtml(guide)),
+      guide.page)]);
   }
 
   for (const area of cfg.areas || []) {
@@ -911,14 +1104,63 @@ function validateForms() {
   const count = blocks => (blocks || []).filter(b => b.type === "form").length;
   const pages = [["pages.home", cfg.pages.home.blocks, 1], ["pages.about", cfg.pages.about.blocks, 0],
     ["pages.privacy", cfg.pages.privacy.blocks, 1]]
-    .concat(cfg.services.map((s, i) => ["services[" + i + "]", s.blocks, 1]));
+    .concat(cfg.services.map((s, i) => ["services[" + i + "]", s.blocks, 1]))
+    .concat((cfg.guides || []).map((g, i) => ["guides[" + i + "]", g.blocks, 1]));
   return pages.filter(([, blocks, max]) => count(blocks) > max).map(([label, blocks, max]) =>
     label + " has " + count(blocks) + " form blocks (max " + max + ") - duplicate #quote/#quote-form ids");
 }
 
+/* related[] must name real service or guide pages, never the page itself. */
+function validateRelated() {
+  const pages = new Set(contentPages().map(s => s.page));
+  const out = [];
+  contentPages().forEach(s => (s.related || []).forEach(f => {
+    if (!pages.has(f)) out.push(s.page + " related lists " + f + ", which is not a service or guide page");
+    else if (f === s.page) out.push(s.page + " related lists itself");
+  }));
+  return out;
+}
+
+/* In-copy inbound links (plan C5). For every service and guide page, the
+   number of OTHER pages whose blocks link to it in the copy itself:
+   "[label](page.html)" in any block text, list item, table cell or FAQ. Nav,
+   footer, cards and the related row do not count: Google weighs a link in
+   the body copy, with descriptive anchor text, far above a menu link. */
+function inboundCopyLinks() {
+  const sources = [["index.html", cfg.pages.home && cfg.pages.home.blocks],
+    ["about.html", cfg.pages.about && cfg.pages.about.blocks]]
+    .concat(contentPages().map(s => [s.page, s.blocks]))
+    .concat((cfg.areas || []).map(a => [areaFile(a), [{ type: "p", text: [].concat(a.intro || [], a.localDetail || []).join(" ") }]]));
+  const counts = new Map(contentPages().map(s => [s.page, new Set()]));
+  for (const [from, blocks] of sources) {
+    const text = JSON.stringify(blocks || []);
+    for (const m of text.matchAll(/\]\(([a-z0-9-]+\.html)(?:#[^)]*)?\)/g)) {
+      if (counts.has(m[1]) && m[1] !== from) counts.get(m[1]).add(from);
+    }
+  }
+  return counts;
+}
+
+/* Guide pages must not overwrite core pages, service pages or each other. */
+function validateGuides() {
+  const problems = [];
+  const services = new Set(cfg.services.map(s => s.page));
+  const seen = new Set();
+  (cfg.guides || []).forEach((g, i) => {
+    if (!g.page || !/^[a-z0-9][a-z0-9-]*\.html$/.test(g.page)) {
+      problems.push("guides[" + i + "] needs page: a keyword file name like \"tiling-cost-perth.html\"");
+      return;
+    }
+    if (CORE_PAGES.includes(g.page) || services.has(g.page)) problems.push("guides[" + i + "] page " + g.page + " collides with an existing page");
+    if (seen.has(g.page)) problems.push("duplicate guide page " + g.page);
+    seen.add(g.page);
+  });
+  return problems;
+}
+
 /* Area slugs must not overwrite core pages or service pages. */
 function validateAreaSlugs() {
-  const servicePages = cfg.services.map(s => s.page);
+  const servicePages = contentPages().map(s => s.page);
   const seen = new Set();
   const problems = [];
   for (const area of cfg.areas || []) {
@@ -946,11 +1188,96 @@ const cnameContent = () => hostOf(cfg.domain) + "\n";
 const robotsContent = () => "User-agent: *\nAllow: /\n\nSitemap: " +
   cfg.domain + "/sitemap.xml\n";
 
-const sitemapContent = pageNames =>
+/* ---------- sitemap <lastmod> (plan C4, ported from Perth Brickworks) -----
+   Google only uses <lastmod> if it moves when the page actually changes.
+   Stamping the build date on every URL at every bake is worse than no date:
+   the whole file gets discounted. So each page's baked HTML is hashed, and
+   the hash plus the date it last changed are kept in sitemap-lastmod.json,
+   committed with the site. Re-baking an unchanged page leaves its date alone.
+   The footer copyright year is normalised out of the hash, so 1 January does
+   not move every date. Dates are UTC; the writer and --check share the clock. */
+const LASTMOD_STATE = "sitemap-lastmod.json";
+const ISO_DATE_RX = /^\d{4}-\d{2}-\d{2}$/;
+const todayISO = () => new Date().toISOString().slice(0, 10);
+const pageHash = html => crypto.createHash("sha256")
+  .update(html.replace(/(<span id="copyright-year">)\d{4}(<\/span>)/, "$1$2").replace(/\r\n/g, "\n"))
+  .digest("hex");
+const readLastmodState = () => {
+  try {
+    const parsed = JSON.parse(fs.readFileSync(path.join(__dirname, LASTMOD_STATE), "utf8"));
+    return parsed && typeof parsed === "object" && !Array.isArray(parsed) ? parsed : {};
+  } catch (e) { return {}; }
+};
+/* Keyed by exactly the pages passed in, so a dropped page drops out too. */
+const nextLastmodState = pages => {
+  const prev = readLastmodState();
+  const next = {};
+  for (const [name, html] of pages) {
+    const hash = pageHash(html);
+    const was = prev[name];
+    const unchanged = was && was.hash === hash && ISO_DATE_RX.test(was.lastmod || "");
+    next[name] = { hash, lastmod: unchanged ? was.lastmod : todayISO() };
+  }
+  return next;
+};
+
+const sitemapContent = (pageNames, state) =>
   '<?xml version="1.0" encoding="UTF-8"?>\n' +
   '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
-  pageNames.map(f => "  <url><loc>" + canonicalFor(f) + "</loc></url>").join("\n") +
+  pageNames.map(f => "  <url><loc>" + canonicalFor(f) + "</loc><lastmod>" +
+    (((state || {})[f] || {}).lastmod || todayISO()) + "</lastmod></url>").join("\n") +
   "\n</urlset>\n";
+
+/* ---------- redirect pages for split or renamed pages (plan C4) -----------
+   cfg.redirects: [{ from: "old-page.html", to: "new-page.html" }]. Stage 6
+   splits and renames pages from Search Console evidence; the old URL must not
+   404. GitHub Pages cannot send a real 301, so bake.js writes `from` as a
+   small self-contained page: an instant meta refresh plus a canonical, both
+   pointing at `to`. Google treats an instant meta refresh as a permanent
+   redirect. No noindex: noindex beside a canonical to another URL sends
+   contradictory signals, and the refresh already moves the page. Never in
+   the sitemap. Ported from Perth Brickworks (legacyRedirects). For a real
+   301, add a Cloudflare redirect rule too where the site is behind Cloudflare. */
+const redirectPageContent = toFile => {
+  const target = canonicalFor(toFile);
+  return `<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Page moved | ${esc(cfg.business.name)}</title>
+  <meta http-equiv="refresh" content="0; url=${esc(target)}">
+  <link rel="canonical" href="${esc(target)}">
+  <style>
+    body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+      color: #1b2430; background: #f6f7f9; display: flex; align-items: center; justify-content: center;
+      min-height: 100vh; padding: 20px; box-sizing: border-box; text-align: center; line-height: 1.6; }
+    a { color: ${cfg.brand && cfg.brand.color ? cfg.brand.color : "#0b6e4f"}; font-weight: 700; }
+  </style>
+</head>
+<body>
+  <p>This page has moved to <a href="${esc(target)}">${esc(target)}</a>.</p>
+</body>
+</html>
+`;
+};
+
+/* from: not a live page, a plain file name; to: a page bake.js generates. */
+function validateRedirects() {
+  const live = new Set(buildPages().map(([f]) => f).concat(["404.html"]));
+  const seen = new Set();
+  const out = [];
+  (cfg.redirects || []).forEach((r, i) => {
+    if (!r || !/^[a-z0-9][a-z0-9-]*\.html$/.test(r.from || "")) {
+      out.push("redirects[" + i + "] needs from: the old file name, like \"old-page.html\""); return;
+    }
+    if (live.has(r.from)) out.push("redirects[" + i + "] from " + r.from + " is still a live page: remove it from config first");
+    if (!live.has(r.to)) out.push("redirects[" + i + "] to " + r.to + " is not a page bake.js generates");
+    if (seen.has(r.from)) out.push("redirects: " + r.from + " is listed twice");
+    seen.add(r.from);
+  });
+  return out;
+}
 
 /* Self-contained on purpose: GitHub Pages serves 404.html for ANY missing
    path (including nested ones), so it uses absolute URLs and inline styles
@@ -1008,6 +1335,7 @@ const notFoundContent = () => `<!DOCTYPE html>
     <p>That page doesn&#8217;t exist or has moved, but we&#8217;re still easy to reach.</p>
     <p><span class="brand">${esc(cfg.business.name)}</span>${cfg.business.phone ? "<br>\n       Call " +
       '<a class="tel" href="tel:' + cfg.business.phone + '">' + esc(cfg.business.phoneDisplay) + "</a>" : ""}</p>
+    ${licenceHtml()}
     <a class="btn" href="/">Back to homepage</a>
   </div>
 </body>
@@ -1029,7 +1357,7 @@ const faviconContent = () => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0
 /* ---------- bake (write mode) --------------------------------------------- */
 
 function bake() {
-  const problems = [...validateTheme(), ...validateAreaSlugs(), ...validateForms(), ...buildGates()];
+  const problems = [...validateTheme(), ...validateAreaSlugs(), ...validateGuides(), ...validateRelated(), ...validateForms(), ...validateRedirects(), ...buildGates()];
   if (problems.length) {
     console.error("Cannot bake - fix these entries in config.js first:");
     problems.forEach(p => console.error("  ✖ " + p));
@@ -1044,10 +1372,12 @@ function bake() {
   }
 
   const pageNames = pages.map(([name]) => name);
+  const lastmodState = nextLastmodState(pages);
   const aux = [
     ["CNAME", cnameContent()],
     ["robots.txt", robotsContent()],
-    ["sitemap.xml", sitemapContent(pageNames)],
+    ["sitemap.xml", sitemapContent(pageNames, lastmodState)],
+    [LASTMOD_STATE, JSON.stringify(lastmodState, null, 2) + "\n"],
     ["404.html", notFoundContent()],
     ["favicon.svg", faviconContent()]
   ];
@@ -1056,9 +1386,15 @@ function bake() {
     console.log("baked " + name);
   }
 
+  for (const r of cfg.redirects || []) {
+    fs.writeFileSync(path.join(__dirname, r.from), redirectPageContent(r.to), "utf8");
+    console.log("baked " + r.from + " (redirect -> " + r.to + ")");
+  }
+
   // Flag leftover pages (e.g. an area removed from config, or a renamed
-  // service stub) — they aren't in the sitemap and should be deleted.
-  const expected = new Set([...pageNames, "404.html"]);
+  // service stub) — they aren't in the sitemap and should be deleted. A
+  // renamed page should become a redirects[] entry instead.
+  const expected = new Set([...pageNames, "404.html", ...(cfg.redirects || []).map(r => r.from)]);
   const stale = fs.readdirSync(__dirname)
     .filter(f => f.endsWith(".html") && !expected.has(f));
   if (stale.length) {
@@ -1070,14 +1406,14 @@ function bake() {
   console.log("Before launch, run:  node bake.js --check");
 }
 
-/* ---------- build/ artefact guards (G1 to G10) -----------------------------
+/* ---------- build/ artefact guards (G1 to G11) ----------------------------
    The five artefacts under build/ are the build's record: what was decided,
    what is owed, and what has been proved. PLAYBOOK.md gives each task a gate;
    these guards make the mechanical half of those gates enforceable, so a gate
    cannot be passed by saying it was passed.
 
    G1 (constants frozen) and G3 (page plan signed off) block `node bake.js`.
-   The other eight are reported by --check.
+   The others are reported by --check.
 
    Every guard stays OFF while config.js is still the unpopulated template,
    because there is no build behind it to check.
@@ -1175,7 +1511,7 @@ function configHeads() {
   if (p.home) m.set("index.html", { title: p.home.metaTitle, meta: p.home.metaDescription, h1: p.home.headline });
   if (p.about) m.set("about.html", { title: p.about.metaTitle, meta: p.about.metaDescription, h1: p.about.headline });
   if (p.privacy) m.set("privacy.html", { title: p.privacy.metaTitle, meta: p.privacy.metaDescription, h1: p.privacy.headline });
-  for (const s of cfg.services || []) {
+  for (const s of contentPages()) {
     m.set(s.page, { title: s.metaTitle, meta: s.metaDescription, h1: s.headline });
   }
   return m;
@@ -1230,6 +1566,18 @@ function g1Constants() {
   return out;
 }
 
+/* Post-launch approvals (plan C7). A row in build/06-growth.md "Changes"
+   whose file cell names this page and whose approved cell is filled (not a
+   [NEEDS INPUT token) stands in for re-signing the plan (G3) and for the copy
+   file's APPROVED status (G5). The copy file must still exist and match. */
+function growthApproved(file) {
+  const raw = readBuild("06-growth.md");
+  if (raw === null) return false;
+  return tableObjects(raw, "Changes").some(r =>
+    r.approved && !hasToken(r.approved) && !hasToken(r.file || "") &&
+    String(r.file || "").split(",").map(s => s.trim()).includes(file));
+}
+
 /* G3. Page plan signed off, and it matches what config.js bakes. Blocks the
    bake, because transcribing copy against an unapproved plan is what made
    "which page, which H1" a question that was still open at the last commit. */
@@ -1238,7 +1586,7 @@ function g3Plan() {
   const raw = readBuild("03-plan.md");
   if (raw === null) {
     return ["G3 build/03-plan.md is missing. Copy it from the template and " +
-      "fill it (PLAYBOOK.md T17 to T19)."];
+      "fill it (PLAYBOOK.md T16a to T19)."];
   }
   const st = statusWord(raw, "Status");
   if (st !== "SIGNED-OFF") {
@@ -1253,8 +1601,11 @@ function g3Plan() {
 
   for (const [file, h] of heads) {
     const row = invByFile.get(file);
+    const grown = growthApproved(file);
     if (!row) {
-      out.push("G3 config.js bakes " + file + " but build/03-plan.md Inventory has no row for it");
+      if (grown) continue; // added after launch, approved in 06-growth.md
+      out.push("G3 config.js bakes " + file + " but build/03-plan.md Inventory has no row for it " +
+        "(or, after launch, an approved row in build/06-growth.md)");
       continue;
     }
     if (!row.templatefit) {
@@ -1267,7 +1618,7 @@ function g3Plan() {
     }
     const cmp = [["title", p.title, h.title], ["meta", p.meta, h.meta], ["h1", p.h1, h.h1]];
     for (const [what, planned, baked] of cmp) {
-      if (hasToken(planned)) continue;
+      if (hasToken(planned) || grown) continue;
       if (String(planned || "") !== String(baked || "")) {
         out.push("G3 " + file + " " + what + " differs: plan has \"" + cutTo(planned, 45) +
           "\", config.js has \"" + cutTo(baked, 45) + "\" (change the plan and re-sign it, " +
@@ -1300,6 +1651,20 @@ function g2Market() {
     if (!f || hasToken(f)) continue;
     if (!exists(f)) out.push("G2 build/01-market.md Data files lists " + f + ", which is not on disk");
   }
+  /* Winnability (stage 1.4, plan C7): every job scored, totals written. No
+     pass mark: the GO decision stays Brad's, read against the reference
+     table. A market read written before C7 has no section: warned, not failed. */
+  if (/^##\s+Winnability\s*$/m.test(raw)) {
+    const jobs = tableObjects(raw, "Winnability").filter(r => r.job && !hasToken(r.job));
+    if (!jobs.length) out.push("G2 build/01-market.md Winnability has no job rows (stage 1.4)");
+    for (const r of jobs) {
+      if (!/^(yes|no)\b/i.test(String(r.winnable || "").replace(/\*/g, "").trim())) {
+        out.push("G2 build/01-market.md Winnability row \"" + cutTo(r.job, 40) + "\" has no yes/no verdict");
+      }
+    }
+    const totals = (sectionOf(raw, "Winnability").match(/^Totals:.*$/m) || [""])[0];
+    if (!totals || hasToken(totals)) out.push("G2 build/01-market.md Winnability totals line is not filled in");
+  }
   const plan = readBuild("03-plan.md");
   if (plan) {
     const serp = tableObjects(raw, "SERP ownership")
@@ -1327,6 +1692,15 @@ function g2Market() {
     }
   }
   return out;
+}
+
+/* A market read from before plan C7 has no Winnability section. Not a
+   failure (the site was judged by the old rules), but stage 1.4 is owed. */
+function g2Warnings() {
+  const raw = readBuild("01-market.md");
+  if (raw === null || /^##\s+Winnability\s*$/m.test(raw)) return [];
+  return ["G2 build/01-market.md has no Winnability section: score every searched job " +
+    "(stage 1.4, copy the section from the template) before adding pages"];
 }
 
 /* G4. Every high-risk claim sourced or dropped before drafting. */
@@ -1367,9 +1741,9 @@ function g5Copy() {
       continue;
     }
     const st = statusWord(raw, "Status");
-    if (st !== "APPROVED") {
+    if (st !== "APPROVED" && !growthApproved(file)) {
       out.push("G5 build/04-copy/" + route + ".md Status is \"" + (st || "unset") +
-        "\", not APPROVED (PLAYBOOK.md T22)");
+        "\", not APPROVED (PLAYBOOK.md T22), and build/06-growth.md has no approved row for " + file);
     }
     const f = fieldMap(raw, ["Head"]);
     const cmp = [["title", f.title, h.title], ["meta", f.meta, h.meta], ["h1", f.h1, h.h1]];
@@ -1413,6 +1787,40 @@ function g6Backport() {
   return out;
 }
 
+/* G11. Trade licence display (QBCC Act s54). The licence line must appear
+   once a licensed renter is signed. Before that, the QBCC value statement
+   (licence.preRenterStatement) shows instead, and no licence number does. */
+function g11Licence() {
+  const lic = cfg.licence;
+  if (!lic || !lic.required) return [];
+  const out = [];
+  const raw = readBuild("02-constants.md");
+  const signed = raw === null ? "" : (fieldMap(raw, ["Positioning"]).rentersigned || "");
+  const rented = /^y/i.test(signed.trim());
+  const holder = !!lic.holder, number = !!lic.number;
+  const pre = !!lic.preRenterStatement;
+  if (!rented && !holder && !pre) {
+    out.push("G11 config.js licence.preRenterStatement is empty and no renter is signed: " +
+      "the QBCC value statement must show on every page until a licensed renter is displayed");
+  }
+  if (rented && pre) {
+    out.push("G11 a renter is signed but config.js licence.preRenterStatement is still set: " +
+      "remove it when the licence line goes live");
+  }
+  if (holder !== number) {
+    out.push("G11 config.js licence has only one of holder and number set: " +
+      "both are needed for the s54 line to render");
+  } else if (rented && !holder) {
+    out.push("G11 build/02-constants.md says the renter is signed but config.js " +
+      "licence.holder and licence.number are empty: s54 needs the licensed name, " +
+      "the QBCC Act statement and the licence number on every page");
+  } else if (!rented && holder) {
+    out.push("G11 config.js licence is filled but build/02-constants.md Positioning " +
+      "\"renter signed\" is not Y: nothing licence-related may show before a renter");
+  }
+  return out;
+}
+
 /* G7. Launch readiness: nothing blocking is still open, and a QA pass is a
    pass on evidence rather than on assertion. */
 function g7Launch() {
@@ -1432,7 +1840,7 @@ function g7Launch() {
   const REQUIRED_QA = [
     "no-js crawl", "console errors", "layout", "pagespeed", "internal links",
     "sitemap", "notice above form", "preflight on deployed commit",
-    "form end to end", "call routes and logs", "greeting_audio_url",
+    "form end to end", "turnstile widget", "call routes and logs", "greeting_audio_url",
     "greeting_text", "ga4 realtime", "single indexable hostname",
     "operator files not served"
   ];
@@ -1532,6 +1940,100 @@ function g9Images() {
   return out;
 }
 
+/* C2. Cross-site duplicate sentences (plan C2, 14 Nov 2026).
+   Every sentence on a ranking page is written for this city. Cairns and Gold
+   Coast shipped with 38 of 63 long sentences shared on their kitchens pages,
+   the templated-pages-across-cities pattern Google's scaled-content and
+   doorway policies describe. This compares each ranking page's BAKED text
+   against every baked page of the sibling sites named in siblings.json:
+
+     { "siblings": ["C:/Users/bjdac/Cairns Cabinet Makers", "..."] }
+
+   siblings.json holds local paths, so it is gitignored and excluded from the
+   live site (G10). Sentences are 8+ words; each site's own business name and
+   city are treated as the same word, so a sentence with only the place name
+   swapped still counts as shared. The collection notice above each form
+   (contact.reassurance, R4) and the About and Privacy pages are exempt: their
+   wording is settled policy, the same on purpose. A page fails above
+   DUP_THRESHOLD of its long sentences shared; any lower share is a warning. */
+const DUP_THRESHOLD = 0.15;
+const DUP_EXEMPT = ["about.html", "privacy.html", "404.html"];
+
+function siteIdentity(dir) {
+  try {
+    const sandbox = { window: {} };
+    require("vm").runInNewContext(fs.readFileSync(path.join(dir, "config.js"), "utf8"), sandbox);
+    const c = sandbox.window.SITE_CONFIG || {};
+    return [c.business && c.business.name, c.business && c.business.city].filter(Boolean);
+  } catch (e) { return []; }
+}
+
+function pageSentences(html, names) {
+  const m = html.match(/<main[\s\S]*<\/main>/);
+  let t = (m ? m[0] : html)
+    .replace(/<script[\s\S]*?<\/script>/g, " ")
+    .replace(/<p class="reassurance">[\s\S]*?<\/p>/g, " ")
+    .replace(/<(?:p|li|h[1-6]|td|th|dt|dd|summary|div|figcaption|br)\b[^>]*>/g, "\n")
+    .replace(/<[^>]+>/g, " ")
+    .replace(/&amp;/g, "&").replace(/&#39;|&rsquo;|&#x27;/g, "'").replace(/&quot;/g, '"').replace(/&[a-z#0-9]+;/g, " ");
+  const swaps = names.slice().sort((a, b) => b.length - a.length)
+    .map(n => new RegExp(n.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + "s?", "gi"));
+  const norm = s => swaps.reduce((acc, re) => acc.replace(re, " PLACE "), s.toLowerCase())
+    .replace(/[^a-z0-9$% ]+/g, " ").replace(/\s+/g, " ").trim();
+  return t.split(/(?<=[.!?])\s+|\n+/)
+    .map(s => ({ raw: s.trim(), key: norm(s) }))
+    .filter(s => s.key.split(" ").length >= 8);
+}
+
+function crossSiteDuplicates() {
+  const out = { errors: [], warnings: [] };
+  const listRaw = readRepo("siblings.json");
+  if (listRaw === null) {
+    out.warnings.push("C2 cross-site duplicate check skipped: no siblings.json listing your other " +
+      "site folders (see the C2 note in bake.js). Add it before T25 on any new site.");
+    return out;
+  }
+  let dirs;
+  try { dirs = JSON.parse(listRaw).siblings || []; }
+  catch (e) { out.errors.push("C2 siblings.json is not valid JSON: " + e.message); return out; }
+  const ownNames = siteIdentity(__dirname);
+  const sibKeys = new Map(); // sentence key -> sibling folder name
+  for (const dir of dirs) {
+    if (!fs.existsSync(path.join(dir, "config.js"))) {
+      out.errors.push("C2 siblings.json names " + dir + ", which has no config.js. Fix the path or remove it.");
+      continue;
+    }
+    if (path.resolve(dir) === path.resolve(__dirname)) continue;
+    const names = ownNames.concat(siteIdentity(dir));
+    for (const f of fs.readdirSync(dir).filter(f => f.endsWith(".html") && f !== "404.html")) {
+      pageSentences(fs.readFileSync(path.join(dir, f), "utf8"), names)
+        .forEach(s => { if (!sibKeys.has(s.key)) sibKeys.set(s.key, path.basename(dir) + "/" + f); });
+    }
+  }
+  if (!sibKeys.size) return out;
+  const allNames = ownNames.concat(...dirs.map(siteIdentity));
+  const ranking = ["index.html"].concat(contentPages().map(s => s.page))
+    .filter(f => !DUP_EXEMPT.includes(f));
+  for (const f of ranking) {
+    const html = readRepo(f);
+    if (html === null) continue;
+    const sents = pageSentences(html, allNames);
+    if (!sents.length) continue;
+    const shared = sents.filter(s => sibKeys.has(s.key));
+    if (!shared.length) continue;
+    const share = shared.length / sents.length;
+    const msg = "C2 " + f + ": " + shared.length + " of " + sents.length + " long sentences (" +
+      Math.round(share * 100) + "%) also appear on " + sibKeys.get(shared[0].key) +
+      (shared.length > 1 ? " and others" : "") + ". First: \"" + shared[0].raw.slice(0, 90) + "\"";
+    if (share > DUP_THRESHOLD) {
+      out.errors.push(msg + ". Rewrite them for this city (limit " + Math.round(DUP_THRESHOLD * 100) + "%).");
+    } else {
+      out.warnings.push(msg);
+    }
+  }
+  return out;
+}
+
 /* G10. One indexable copy of the site, and operator notes not served from it.
    See PLAYBOOK.md Appendix A, R5. */
 function g10Exposure() {
@@ -1545,7 +2047,8 @@ function g10Exposure() {
     return out;
   }
   const NEVER_SERVE = ["README.md", "PLAYBOOK.md", "CODE-SESSION-START.md",
-    "TEMPLATE_SUMMARY.md", "New site prompt.txt", "bake.js", "build"];
+    "TEMPLATE_SUMMARY.md", "New site prompt.txt", "bake.js", "build", "siblings.json",
+    "sync-engine.js", "engine.lock.json"];
   const yml = readRepo("_config.yml");
   if (yml === null) {
     out.push("G10 _config.yml is missing: GitHub Pages serves every file in the repo, " +
@@ -1577,9 +2080,9 @@ function buildGuards() {
   return {
     errors: [
       ...g1Constants(), ...g2Market(), ...g3Plan(), ...g4Evidence(), ...g5Copy(),
-      ...g6Backport(), ...launch.errors, ...notices.errors, ...g9Images(), ...g10Exposure()
+      ...g6Backport(), ...launch.errors, ...notices.errors, ...g9Images(), ...g10Exposure(), ...g11Licence()
     ],
-    warnings: [...launch.warnings, ...notices.warnings],
+    warnings: [...launch.warnings, ...notices.warnings, ...g2Warnings()],
     skipped: false
   };
 }
@@ -1720,9 +2223,9 @@ function runCheck() {
   }
 
   /* -- 3. service page files <-> config ------------------------------------ */
-  const servicePages = cfg.services.map(s => s.page);
+  const servicePages = contentPages().map(s => s.page);
   for (const p of servicePages) {
-    if (!exists(p)) errors.push("service page file missing from disk: " + p +
+    if (!exists(p)) errors.push("service or guide page file missing from disk: " + p +
       " (run node bake.js)");
   }
   /* Any .html on disk that bake.js didn't generate is orphaned — most often a
@@ -1735,7 +2238,8 @@ function runCheck() {
      bake.js is the only renderer there is nothing to detect it in the
      browser, so the check moves here — which is better anyway, since it fires
      before the stale page is ever deployed rather than after. */
-  const generated = new Set(buildPages().map(([f]) => f).concat(["404.html"]));
+  const redirectFiles = (cfg.redirects || []).map(r => r.from);
+  const generated = new Set(buildPages().map(([f]) => f).concat(["404.html"], redirectFiles));
   for (const f of fs.readdirSync(__dirname).filter(f => f.endsWith(".html"))) {
     if (!generated.has(f)) {
       errors.push("orphaned page file with no config entry: " + f +
@@ -1747,7 +2251,35 @@ function runCheck() {
   /* -- area slug + theme validity ------------------------------------------- */
   validateAreaSlugs().forEach(p => errors.push(p));
   validateForms().forEach(p => errors.push(p));
+  validateGuides().forEach(p => errors.push(p));
+  validateRedirects().forEach(p => errors.push(p));
+  validateRelated().forEach(p => errors.push(p));
   validateTheme().forEach(p => errors.push(p));
+
+  /* -- in-copy inbound links (plan C5, warn) --------------------------------
+     A ranking page reached only through the menu is weakly linked. Every
+     service and guide page should be linked from the body copy of at least
+     two other pages (the plan's stage 3.3 rule). */
+  for (const [pageFile, from] of inboundCopyLinks()) {
+    if (from.size < 2) {
+      warnings.push(pageFile + " has " + from.size + " in-copy link" + (from.size === 1 ? "" : "s") +
+        " from other pages" + (from.size ? " (" + [...from].join(", ") + ")" : "") +
+        ": link to it from the copy of at least 2 other pages, with the search phrase as the link text");
+    }
+  }
+
+  /* -- quote form on every ranking page (plan C1) ----------------------------
+     Every services[] page, service and guide alike, must ship with the quote
+     form. serviceBlocks() adds one by default; this reads the BAKED file, so
+     it also catches a page that was never rebaked or an engine change that
+     dropped the form. */
+  for (const svc of contentPages()) {
+    const html = read(svc.page);
+    if (html !== null && !/id="quote-form"/.test(html)) {
+      errors.push(svc.page + ": ranking page has no quote form - every service and guide " +
+        "page must carry one (run node bake.js; never remove the form to pass this)");
+    }
+  }
 
   /* -- 4. sitemap <-> disk -------------------------------------------------- */
   const expectedPages = buildPages().map(([name]) => name);
@@ -1756,17 +2288,18 @@ function runCheck() {
     errors.push("sitemap.xml is missing (run node bake.js)");
   } else {
     const locs = [...sitemapRaw.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m => m[1]);
-    /* <loc> carries the extensionless public path, so map it back to the
-       file on disk before comparing. */
+    /* With cfg.cleanUrls <loc> carries the extensionless public path, so map
+       it back to the file on disk before comparing. */
     const locFiles = locs.map(u => {
       const p = u.replace(/^https?:\/\/[^/]+\/?/, "");
-      return p === "" ? "index.html" : p + ".html";
+      if (p === "") return "index.html";
+      return cfg.cleanUrls ? p + ".html" : p;
     });
     for (const f of locFiles) {
       if (!exists(f)) errors.push("sitemap.xml lists a page that doesn't exist on disk: " + f);
     }
     const htmlOnDisk = fs.readdirSync(__dirname)
-      .filter(f => f.endsWith(".html") && f !== "404.html");
+      .filter(f => f.endsWith(".html") && f !== "404.html" && !redirectFiles.includes(f));
     for (const f of htmlOnDisk) {
       if (!locFiles.includes(f)) errors.push("page on disk missing from sitemap.xml: " + f);
     }
@@ -1774,6 +2307,45 @@ function runCheck() {
       if (!locFiles.includes(f)) errors.push("config expects page " + f +
         " but it's not in sitemap.xml (run node bake.js)");
     }
+    for (const f of redirectFiles) {
+      if (locFiles.includes(f)) errors.push("redirect " + f + " is listed in sitemap.xml: a redirect is never a canonical page (run node bake.js)");
+    }
+
+    /* -- 4a. <lastmod> present, well formed, and in step with the state file
+       (plan C4). A dishonest date is worse than none. */
+    const lastmodState = readLastmodState();
+    const now = todayISO();
+    for (const block of [...sitemapRaw.matchAll(/<url>([\s\S]*?)<\/url>/g)].map(m => m[1])) {
+      const loc = (block.match(/<loc>([^<]+)<\/loc>/) || [])[1];
+      if (!loc) continue;
+      const lm = (block.match(/<lastmod>([^<]*)<\/lastmod>/) || [])[1];
+      const rec = lastmodState[locFiles[locs.indexOf(loc)]];
+      if (lm === undefined) errors.push("sitemap.xml: " + loc + " has no <lastmod> (run node bake.js)");
+      else if (!ISO_DATE_RX.test(lm)) errors.push("sitemap.xml: " + loc + " has a malformed <lastmod> \"" + lm + "\" (run node bake.js)");
+      else if (lm > now) errors.push("sitemap.xml: " + loc + " has a <lastmod> in the future (" + lm + ")");
+      else if (rec && rec.lastmod !== lm) errors.push("sitemap.xml: " + loc + " says " + lm + " but " + LASTMOD_STATE +
+        " says " + rec.lastmod + ": one was hand-edited (run node bake.js)");
+    }
+    if (read(LASTMOD_STATE) === null) {
+      errors.push(LASTMOD_STATE + " is missing (run node bake.js)");
+    } else {
+      for (const [name, html] of buildPages()) {
+        const rec = lastmodState[name];
+        if (!rec) errors.push(LASTMOD_STATE + " has no entry for " + name + " (run node bake.js)");
+        else if (rec.hash !== pageHash(html)) errors.push(LASTMOD_STATE + " is stale for " + name +
+          ": the page changed since the last bake (run node bake.js)");
+      }
+      for (const name of Object.keys(lastmodState)) {
+        if (!expectedPages.includes(name)) errors.push(LASTMOD_STATE + " has a leftover entry for " + name + " (run node bake.js)");
+      }
+    }
+  }
+
+  /* -- 4b. redirect files on disk point where config says (plan C4) -------- */
+  for (const r of cfg.redirects || []) {
+    const onDisk = read(r.from);
+    if (onDisk === null) errors.push("redirect " + r.from + " is missing from disk (run node bake.js)");
+    else if (onDisk.indexOf(canonicalFor(r.to)) === -1) errors.push("redirect " + r.from + " on disk does not point at " + r.to + " (run node bake.js)");
   }
 
   /* -- 5. domain consistency across config / CNAME / sitemap / robots ------ */
@@ -1836,7 +2408,7 @@ function runCheck() {
   /* -- 8. duplicate metaTitle / metaDescription across pages --------------- */
   const metas = [["home", cfg.pages.home],
     ["about", cfg.pages.about], ["privacy", cfg.pages.privacy]]
-    .concat(cfg.services.map(s => [s.page, s]))
+    .concat(contentPages().map(s => [s.page, s]))
     .concat((cfg.areas || []).map(a => [areaFile(a), a]));
   for (const field of ["metaTitle", "metaDescription"]) {
     const byValue = {};
@@ -1915,7 +2487,26 @@ function runCheck() {
   }
 
 
-  /* -- 11. build/ artefact guards (G1 to G10) ----------------------------
+  /* -- 10b. lead attribution in the form payload --------------------------
+     The backend stores which page an enquiry was sent from, the first page of
+     the visit and the referring origin, outside the form answers. Runs for the
+     stock template too: it is engine code, not site content. */
+  const mainJs = read("js/main.js");
+  if (mainJs !== null) {
+    ["_page", "_landing", "_referrer"].forEach(key => {
+      if (!new RegExp("payload(\\." + key + "\\b|\\[\\s*[\"']" + key + "[\"']\\s*\\])\\s*=").test(mainJs)) {
+        errors.push("js/main.js: the quote form payload no longer sets " + key + ". Without " +
+          "_page, _landing and _referrer the backend cannot say which pages produce enquiries.");
+      }
+    });
+  }
+
+  /* -- 10c. cross-site duplicate sentences (plan C2) ------------------------ */
+  const dup = crossSiteDuplicates();
+  dup.errors.forEach(e => errors.push(e));
+  dup.warnings.forEach(w => warnings.push(w));
+
+  /* -- 11. build/ artefact guards (G1 to G11) ---------------------------
      PLAYBOOK.md gives each task a gate; these check the mechanical half of
      them against the five artefacts under build/. Off for the unpopulated
      template. */
@@ -1952,7 +2543,9 @@ function runCheck() {
 
 /* ---------- entry ---------------------------------------------------------- */
 
-if (process.argv.includes("--check")) {
+if (process.argv.includes("--version")) {
+  console.log(ENGINE_VERSION);
+} else if (process.argv.includes("--check")) {
   runCheck();
 } else {
   bake();

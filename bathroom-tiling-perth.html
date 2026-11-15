@@ -3,6 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="build" content="2026.11.16">
   <title>Bathroom Tiling Perth | Bathroom Tiler and Waterproofing</title>
   <meta name="description" content="Bathroom tiling in Perth, from full retiles to regrouting. See what a bathroom tiling job involves and get your job quoted by a Perth bathroom tiler.">
   <meta name="theme-color" content="#0b6e4f">
@@ -151,8 +152,8 @@ body {
 img { max-width: 100%; height: auto; display: block; }
 
 body:has(.contact-bar) { padding-bottom: 54px; }
-/* 1024px, not the template's 800px: the header nav collapse point, the
-   mobile contact bar and this padding move together. See .site-nav below. */
+/* 1024px: the header nav collapse point, the mobile contact bar and this
+   padding move together. See .site-nav below. */
 @media (min-width: 1024px) {
   body:has(.contact-bar) { padding-bottom: 0; }
 }
@@ -378,9 +379,9 @@ html[data-style="elegant"] .logo::before { border-radius: 50%; width: 9px; heigh
 
 /* If this breakpoint moves, move NOSCRIPT_NAV_CSS in bake.js with it: it
    expands the mobile nav for visitors without JavaScript below this width.
-   Desktop nav from 1024px rather than the template's 800px. This build's
-   nav has five links plus the call button, which needs roughly 1010px in one
-   row; at 820px it wrapped to two rows and overflowed the page sideways. */
+   The desktop nav starts at 1024px, not the earlier 800px: five links plus
+   the call button need roughly 1010px in one row, and at 820px they wrapped
+   to two rows and overflowed the page sideways (Perth Tiling Specialists). */
 @media (min-width: 1024px) {
   .nav-toggle { display: none; }
   .header-inner { flex-wrap: nowrap; }
@@ -1060,15 +1061,24 @@ html[data-style="sharp"] .cta-band { background: var(--brand); }
 }
 
 .service-option {
-  display: block;
+  display: flex;
   cursor: pointer;
+}
+/* An odd last option spans the row instead of sitting alone in one column. */
+@media (min-width: 560px) {
+  .service-option:last-child:nth-child(odd) { grid-column: 1 / -1; }
 }
 .service-option input {
   position: absolute;
   opacity: 0;
 }
 .service-option span {
-  display: block;
+  /* Fill the grid cell so every option in a row is the same height, and
+     centre the label however many lines it wraps to. */
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
   padding: 13px 16px;
   border: 2px solid var(--border);
   border-radius: var(--radius);
@@ -1268,6 +1278,7 @@ html[data-style="sharp"] .cta-band { background: var(--brand); }
   font-size: 0.95rem;
 }
 .footer-bottom p { margin: 0; }
+.footer-bottom .footer-licence { margin-top: 8px; }
 
 /* ---------- motion -------------------------------------------------------
    Gated twice: the media query (user preference) AND html.anim, which

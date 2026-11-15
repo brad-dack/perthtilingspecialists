@@ -58,6 +58,35 @@
      The brand palette and the theme attributes on <html> are baked into every
      page by bake.js, so nothing here needs to re-derive them. */
 
+  /* Per-browser internal-traffic opt-out. Visiting any page with ?internal=1
+     sets a localStorage flag, ?internal=0 clears it, and the parameter is then
+     stripped from the address bar. While the flag is set, GA4 is configured with
+     traffic_type "internal" (matched by the GA4 Internal Traffic data filter) and
+     enquiry payloads carry internal: true. Every storage access is wrapped: in a
+     private window or with storage blocked the flag is simply unset. */
+  var isInternal = false;
+  function readInternalFlag() {
+    try {
+      var params = new URLSearchParams(window.location.search);
+      var v = params.get("internal");
+      if (v === "1") {
+        try { localStorage.setItem("internal_traffic", "1"); } catch (e) { /* blocked */ }
+        isInternal = true;
+      } else if (v === "0") {
+        try { localStorage.removeItem("internal_traffic"); } catch (e) { /* blocked */ }
+        isInternal = false;
+      } else {
+        try { isInternal = localStorage.getItem("internal_traffic") === "1"; } catch (e) { isInternal = false; }
+      }
+      if (v !== null) {
+        params.delete("internal");
+        var qs = params.toString();
+        history.replaceState(history.state, "",
+          window.location.pathname + (qs ? "?" + qs : "") + window.location.hash);
+      }
+    } catch (e) { /* leave isInternal as it is */ }
+  }
+
   function injectGA4() {
     var id = cfg.ga4Id;
     if (!id || id.indexOf("XXXX") !== -1 || !/^G-[A-Z0-9]+$/.test(id)) return;
@@ -71,34 +100,7 @@
     window.dataLayer = window.dataLayer || [];
     window.gtag = function () { window.dataLayer.push(arguments); };
     window.gtag("js", new Date());
-    /* Per-browser internal-traffic opt-out (12 November 2026). Opening any
-       page with ?internal=1 stores a flag in this browser and ?internal=0
-       clears it. While it is set, the config carries traffic_type "internal",
-       which GA4's Internal Traffic data filter excludes, so Brad's visits drop
-       out without an IP rule. Storage can throw (private windows, blocked
-       site data), so every access is guarded and GA loads as normal. */
-    var INTERNAL_KEY = "pts_internal";
-    var internalFlag = null;
-    var internal = false;
-    try { internalFlag = new URLSearchParams(window.location.search).get("internal"); } catch (e) {}
-    if (internalFlag === "1") {
-      internal = true;
-      try { window.localStorage.setItem(INTERNAL_KEY, "1"); } catch (e) {}
-    } else if (internalFlag === "0") {
-      try { window.localStorage.removeItem(INTERNAL_KEY); } catch (e) {}
-    } else {
-      try { internal = window.localStorage.getItem(INTERNAL_KEY) === "1"; } catch (e) {}
-    }
-    /* Drop the parameter before gtag reads page_location, so it never
-       reaches GA4 and a shared or bookmarked URL doesn't carry it. */
-    if (internalFlag !== null) {
-      try {
-        var cleanUrl = new URL(window.location.href);
-        cleanUrl.searchParams.delete("internal");
-        window.history.replaceState(window.history.state, "", cleanUrl.pathname + cleanUrl.search + cleanUrl.hash);
-      } catch (e) {}
-    }
-    if (internal) window.gtag("config", id, { traffic_type: "internal" });
+    if (isInternal) window.gtag("config", id, { traffic_type: "internal" });
     else window.gtag("config", id);
     /* gtag.js is ~170KB and ~250ms of script evaluation. It's fetched only
        after the load event AND the browser's first largest-contentful-paint
@@ -149,6 +151,37 @@
     });
   }
 
+  /* ---------- lead attribution ---------------------------------------------
+     Which page an enquiry came from and how the visitor arrived, sent with the
+     lead as _page, _landing and _referrer (the backend stores them apart from
+     the form answers). The first page of the session and the referring ORIGIN
+     are remembered in sessionStorage: never a full referrer URL or query
+     string. A referrer on the site's own origin is stored as "". Storage can
+     throw (private modes, blocked cookies), so every access falls back to the
+     current path and "". */
+
+  function attribution() {
+    var landing = location.pathname;
+    var referrer = "";
+    try {
+      var storedLanding = sessionStorage.getItem("landing");
+      if (storedLanding === null) {
+        try {
+          if (document.referrer) {
+            var origin = new URL(document.referrer).origin;
+            if (origin !== location.origin) referrer = origin;
+          }
+        } catch (e) { referrer = ""; }
+        sessionStorage.setItem("landing", landing);
+        sessionStorage.setItem("referrer", referrer);
+      } else {
+        landing = storedLanding;
+        referrer = sessionStorage.getItem("referrer") || "";
+      }
+    } catch (e) { /* keep the fallbacks */ }
+    return { landing: landing, referrer: referrer };
+  }
+
   /* ---------- header nav --------------------------------------------------
      The header markup (logo, links, active state, phone button) is baked.
      Only the mobile toggle's behaviour is wired here. */
@@ -164,8 +197,7 @@
   }
 
   /* Fixed bottom bar on mobile — phone/quote/email stay reachable below the
-     1024px breakpoint where the header nav is collapsed (800px in the
-     template; moved for this build's five-item nav, see css/styles.css). Auto-hides while
+     800px breakpoint where the header nav is collapsed. Auto-hides while
      the quote form itself is on screen (no point showing a call bar over
      the form the visitor is already filling in).
 
@@ -175,10 +207,9 @@
   function renderContactBar() {
     var parts = [];
     if (hasPhone()) parts.push('<a class="contact-bar-item" href="' + telHref() + '">' + UI.callLabel + "</a>");
-    /* This page's own #quote when it has a form, else the About form.
-       Extensionless to match the baked CTAs (see pathFor in bake.js). */
+    /* This page's own #quote when it has a form, else the About form. */
     parts.push('<a class="contact-bar-item contact-bar-primary" href="' +
-      (document.getElementById("quote") ? "#quote" : "/about#quote") + '">' + UI.quoteShort + "</a>");
+      (document.getElementById("quote") ? "#quote" : (cfg.cleanUrls ? "/about" : "about.html") + "#quote") + '">' + UI.quoteShort + "</a>");
     if (hasEmail()) parts.push('<a class="contact-bar-item" href="mailto:' + esc(cfg.business.email) + '">' + UI.emailLabel + "</a>");
     if (parts.length < 2) return; // just the quote link isn't worth a bar
 
@@ -348,6 +379,10 @@
       payload._secret = cfg.ingestSecret;
       payload._gotcha = gotcha ? gotcha.value : "";
       payload._id = (submissionIdField && submissionIdField.value) || submissionId();
+      payload._page = location.pathname;
+      payload._landing = attribution().landing;
+      payload._referrer = attribution().referrer;
+      if (isInternal) payload.internal = true;
       payload["cf-turnstile-response"] = turnstileResponse ? turnstileResponse.value : "";
 
       fetch(ingestUrl, {
@@ -357,8 +392,10 @@
       }).then(function (res) {
         if (res.ok) {
           /* GA4's recommended lead event, sent only once the ingest function
-             has accepted the enquiry. Job type only: nothing the visitor typed
-             goes to Google. Without it GA4 cannot count a single lead. */
+             has accepted the enquiry, so GA4 can count leads (mark
+             generate_lead as a key event in GA4). Job type only: nothing the
+             visitor typed goes to Google. Backported from Perth Tiling
+             Specialists, the one site that had it, 16 Nov 2026. */
           if (typeof window.gtag === "function") {
             window.gtag("event", "generate_lead", {
               lead_source: "web_form",
@@ -443,7 +480,9 @@
 
   /* ---------- boot --------------------------------------------------------- */
 
+  readInternalFlag();
   injectGA4();
+  attribution();
   trackPhoneClicks();
 
   /* The rest is deferred one task so this script's own synchronous block isn't

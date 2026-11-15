@@ -10,3 +10,6 @@ exclude:
   - New site prompt.txt
   - bake.js
   - build
+  - siblings.json
+  - sync-engine.js
+  - engine.lock.json

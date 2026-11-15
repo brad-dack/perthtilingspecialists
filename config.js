@@ -58,6 +58,13 @@ window.SITE_CONFIG = {
   /* Used for canonical URLs, schema, and OG tags. No trailing slash. */
   domain: "https://perthtilingspecialists.com.au",
 
+  /* Template engine switches (engine migration, 16 Nov 2026). This build's own
+     bake.js did each of these by code; the template does them by setting:
+     extensionless URLs everywhere (/floor-tiling-perth), and a nav of Home,
+     every services[] page, then About, with one footer "Pages" column. */
+  cleanUrls: true,
+  navFromServices: true,
+
   /* --- Brand -----------------------------------------------------------
      TODO (Brad): still the template default (green, bold, diagonal). Not
      specified in the handover or the drafts. */
@@ -93,6 +100,10 @@ window.SITE_CONFIG = {
   schema: {
     type: "Organization",
     priceRange: "$$", // only used once schema.type is a LocalBusiness subtype
+    /* No Service schema until a renter is signed (14 Nov 2026): it named this
+       business as the provider of "Bathroom Tiling", which About says it does
+       not do, and typed the cost guide as a service. */
+    serviceSchema: false,
     founder: ""
   },
 
@@ -1329,6 +1340,9 @@ window.SITE_CONFIG = {
      form, from its Contact section: "[Send an enquiry](#quote)". */
   contact: {
     formHeadline: "Send an enquiry",
+    /* The call-to-action band says this, not "request your free quote online":
+       this site does not quote (template switch, 16 Nov 2026). */
+    ctaBandAction: "send an enquiry online",
     /* COLLECTION NOTICE - this is not just reassurance copy, so read before
        editing. The site relies on the Privacy Act small business exemption,
        and the "trading in personal information" carve-out (OAIC: disclosing

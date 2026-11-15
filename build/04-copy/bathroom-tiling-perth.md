@@ -7,7 +7,7 @@ Status: APPROVED | v7, Brad, 14 November 2026 ("All 11 rows now"). v6 approved b
 | field | value |
 |---|---|
 | file | bathroom-tiling-perth.html |
-| title | Bathroom Tiler Perth \| Bathroom Tiling and Waterproofing |
+| title | Bathroom Tiling Perth \| Bathroom Tiler and Waterproofing |
 | meta | Bathroom tiling in Perth, from full retiles to regrouting. See what a bathroom tiling job involves and get your job quoted by a Perth bathroom tiler. |
 | h1 | Bathroom Tiling in Perth |
 
