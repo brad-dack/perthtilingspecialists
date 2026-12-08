@@ -1,6 +1,6 @@
 # Privacy: /privacy
 
-Status: APPROVED | 16 September 2026, commit 7e5911b
+Status: APPROVED | v2, Brad, 8 December 2026 ("do all except 7"). 16 September 2026, commit 7e5911b
 
 ## Head
 
@@ -20,6 +20,11 @@ Structure as shipped, following the settled portfolio structure: who this
 covers, what we collect, why, who we share it with, how long, where it is
 stored, cookies, access and deletion, complaints, changes. Dated 15 September
 2026.
+
+## Draft v2, 8 December 2026
+
+From the SEO audit of 8 December 2026 (Search Console 8 November to 5 December 2026, Australia). Head unchanged.
+- "We do not sell your information" is removed, because the tiler pays for the enquiry. The rest of the paragraph is unchanged. Dated 8 December 2026.
 
 ## Changes from plan
 

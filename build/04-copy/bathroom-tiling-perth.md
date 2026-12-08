@@ -1,6 +1,6 @@
 # Bathroom tiling: /bathroom-tiling-perth
 
-Status: APPROVED | v8, Brad, 16 November 2026 ("Approve both"). v7 14 November 2026 ("All 11 rows now"). v6 approved by Brad on 28 October 2026, v5 on 16 October 2026, v4 on 10 October 2026
+Status: APPROVED | v9, Brad, 8 December 2026 ("do all except 7"). v8, Brad, 16 November 2026 ("Approve both"). v7 14 November 2026 ("All 11 rows now"). v6 approved by Brad on 28 October 2026, v5 on 16 October 2026, v4 on 10 October 2026
 
 ## Head
 
@@ -24,6 +24,13 @@ regrouting, splashbacks, and the enquiry form at `#quote`.
 This is the highest-risk page on the site for implied capability. Every
 sentence in the waterproofing section describes what the contractor should do
 and what the homeowner should check, never what we do.
+
+## Draft v9, 8 December 2026
+
+From the SEO audit of 8 December 2026 (Search Console 8 November to 5 December 2026, Australia). Head unchanged.
+- New H2 "Shower tiling and retiling", for shower tiler (7 impressions at 29.1) and the shower tile height question. It replaces the FAQ on retiling a shower alone.
+- The bathroom timing FAQ arrives from Home, wording unchanged.
+- One link to the floor page reads "floor tiling in Perth".
 
 ## Draft v8, 16 November 2026
 

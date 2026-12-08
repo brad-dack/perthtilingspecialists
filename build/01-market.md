@@ -80,6 +80,37 @@ both pages shipped without their SERP ever being read. Open items.
 | waterproofing perth | not recorded | not recorded | not recorded | waterproofing and leak detection firms | not recorded | another trade | no |
 | pool tiling perth | not recorded | not recorded | not recorded | pool renovators | not recorded | another trade | no |
 
+## Winnability
+
+Added 8 December 2026 in the template's format (stage 1.4), from data already in
+this file and `build/data`. No new DataForSEO pull was made. A job is winnable
+when (a) it has 20 or more searches a month, (b) a small specialist site with
+under 100 referring domains is in the top 3, and (c) difficulty is 30 or under,
+or not shown. Where a test was never read, the verdict is no until it is read.
+Volumes and referring domains are estimates.
+
+| job | city volume | top 3 domains | small specialist under 100 RD in top 3? | difficulty | winnable | intended page |
+|---|---|---|---|---|---|---|
+| tiler perth / tiling perth | 590 | tilers, names not recorded | yes, 4 to 74 | not shown | yes | index.html |
+| tiling company perth | 140, national estimate | not recorded | not read | 1 | no, test b not read | index.html |
+| floor tiling perth | 210 | guntiling.com.au, moderntrendtiling.com.au, abctilingandstone.com.au | yes, 74 and 60 | not shown | yes | floor-tiling-perth.html |
+| bathroom tiling perth | 40 | smallbathroomrenovationsperth.com.au, guntiling.com.au, jstilingandstone.com.au | yes, guntiling.com.au at 74 | not shown | yes | bathroom-tiling-perth.html |
+| tiling cost perth | 20 | discount.com.au, whatsthedamage.com.au, marblewest.com.au | not pulled | not shown | no, test b not read | tiling-cost-perth.html |
+| wall tiling perth | 50 | not read | not read | not shown | no, test b not read | section on floor-tiling-perth.html |
+| tile repairs perth | 40 | perthtilerepairs.com.au, tileandgroutpro.com.au, allsealedwa.com.au | not pulled | not shown | no, test b not read | section on floor-tiling-perth.html |
+| tile removal perth | not recorded | affordabletileremovals.com.au, perthtileremoval.com.au, guntiling.com.au | yes, guntiling.com.au at 74 | not shown | no, test a not read | section on floor-tiling-perth.html |
+| tile splashback perth | 10 | not read | not read | not shown | no, fails test a | section on floor-tiling-perth.html |
+| tile regrouting perth | 50 | specialists, names not recorded | not pulled | not shown | no, test b not read | section on bathroom-tiling-perth.html |
+| bathroom waterproofing perth | 50 | not read | not read | not shown | no, test b not read | section on bathroom-tiling-perth.html |
+| leaking shower perth | 90 | shower repair specialists | no, 131 to 319 | not shown | no, fails test b | no page |
+| waterproofing perth | 140 | waterproofing and leak detection firms | not pulled | not shown | no, another trade | no page |
+| pool tiling perth | 140 | pool renovators | not pulled | not shown | no, another trade | no page |
+
+Totals: Winnable jobs: 3. Searches a month: 840. Estimated monthly value: not calculated, no job value is on file.
+
+Before any new page: pull referring domains for the tile repairs, tile removal
+and regrouting top 3, and a volume for tile removal perth.
+
 ## Competitor gaps
 
 None of the top three publish figures or explain what drives a tiling price.

@@ -232,10 +232,6 @@ window.SITE_CONFIG = {
             a: "Usually because they are not pricing the same job. One includes taking up the old floor, one assumes the substrate is flat, one leaves out waterproofing. Give every tiler the same brief and ask for the scope in writing, line by line. Our [cost guide](tiling-cost-perth.html) explains where the published figures come from."
           },
           {
-            q: "How long does it take to tile a bathroom in Perth?",
-            a: "Laying the tiles is rarely what sets the timetable. Removal, substrate preparation and membrane curing do, and a membrane cannot be tiled over early. Ask how long the bathroom will be out of use, including curing time."
-          },
-          {
             q: "Should I keep spare tiles?",
             a: "Yes. If a tile cracks later, replacing it depends on having a match, and matching a tile from a different production batch is unreliable because the colour can shift between batches. If you have spares from the original job, mention them when you enquire about a repair."
           }
@@ -291,7 +287,7 @@ window.SITE_CONFIG = {
         /* Kept in step with the privacy page's "Why we collect it" and "Nobody
            else" (corrected 13 Sep 2026). Privacy is the fuller disclosure, so
            this follows it. If either changes, change both. */
-        { type: "p", text: "Your details go to that tiler so they can quote the job. We also use enquiries in aggregate, without names or contact details, to see what kinds of jobs people are asking about. Your details are not sold and not added to a marketing list. The full position is in the [privacy policy](privacy.html)." },
+        { type: "p", text: "Your details go to that tiler so they can quote the job. We also use enquiries in aggregate, without names or contact details, to see what kinds of jobs people are asking about. Your details go to no other tiler, advertiser or data broker, and you are not added to a marketing list. The full position is in the [privacy policy](privacy.html)." },
 
         { type: "h2", text: "How the service is paid for" },
         { type: "p", text: "The tiler pays for the enquiry. You do not." },
@@ -350,7 +346,7 @@ window.SITE_CONFIG = {
       metaTitle: "Privacy Policy | Perth Tiling Specialists",
       metaDescription: "What Perth Tiling Specialists collects when you make an enquiry or call, who your details go to, how long they are kept, and how to have them removed.",
       headline: "Privacy Policy",
-      lastUpdated: "5 October 2026",
+      lastUpdated: "8 December 2026",
       blocks: [
         { type: "h2", text: "Who this covers" },
         { type: "p", text: "This policy applies to Perth Tiling Specialists (ABN 78 538 005 810), run by Brad as a sole trader, and to information collected through this website and its phone number." },
@@ -378,7 +374,7 @@ window.SITE_CONFIG = {
            commitment about how the model runs. If leads are ever shared
            between renters, this line has to change before the practice does. */
         { type: "p", text: "**Service providers.** The site uses third party services that process data on our behalf. The enquiry form submits directly to our own system rather than to a third party form service. That system is hosted by Supabase in Tokyo, Japan, and that is where your details are stored. A Cloudflare Turnstile check runs in your browser first to filter out automated spam. Calls and voicemails are handled by Twilio. Enquiries are sent on to the tiler by email through Resend. Cloudflare handles this site's DNS and email routing, the site itself is hosted on GitHub Pages, and Google Analytics is used to understand how the site is used. Each of these is a large international provider, each may store or process data outside Australia, and each publishes its own privacy policy describing how it handles data." },
-        { type: "p", text: "**What we do not do.** We do not sell your information. We do not add you to a marketing list. We do not share your details with advertisers, data brokers, or any business other than the tiler handling your enquiry." },
+        { type: "p", text: "**What we do not do.** We do not add you to a marketing list. We do not share your details with advertisers, data brokers, or any business other than the tiler handling your enquiry." },
 
         { type: "h2", text: "How long we keep it" },
         { type: "p", text: "Enquiry details, call records and analytics data are kept only as long as needed to handle the enquiry and to run the site, and for a reasonable period afterwards for our own records. Voicemail recordings are deleted after twelve months. If you would like your details removed sooner, contact us and we will remove them." },
@@ -448,7 +444,7 @@ window.SITE_CONFIG = {
       },
       blocks: [
         { type: "lead", text: "Most of what determines whether a tiled floor lasts happens before the first tile goes down. The substrate underneath it, how flat and sound and dry it is, decides more than the tile you choose or the price you pay." },
-        { type: "p", text: "This page covers laying a new floor, replacing an old one, tiling walls outside wet areas, and what to do about tiles that have cracked, lifted or gone drummy. Tell us about the job and we will pass it to a Perth tiler who can quote it." },
+        { type: "p", text: "Floor tiling in Perth covers laying a new floor, retiling an old one, and replacing tiles that have cracked, lifted or gone drummy. This page explains each, along with tiling walls outside wet areas. Tell us about the job and we will pass it to a Perth tiler who can quote it." },
         { type: "p", text: "[Get your floor tiling job quoted](#quote)" },
 
         { type: "h2", text: "What a floor tiling job involves" },
@@ -481,7 +477,7 @@ window.SITE_CONFIG = {
            it (a removal page, FAQs). Owns the tile-over decision; removal
            prices stay on the cost guide (R12). The asbestos line points at the
            verified Older Perth floors section rather than restating it. */
-        { type: "h2", text: "Removing old tiles or tiling over them" },
+        { type: "h2", text: "Retiling a floor: remove the old tiles or tile over them" },
         { type: "p", text: "New tiles can sometimes go over an old tiled floor, but only when every existing tile is still fully bonded, the floor is flat, and the extra height works at doors and thresholds. If any of those is not true, the old tiles have to come up first." },
         { type: "p", text: "**Why a tile-over is a gamble.** The new floor is only as sound as the old one under it. A drummy or cracked tile underneath carries its problem straight through to the new surface, and the evidence ends up buried. Tapping across the whole floor before anyone decides is the minimum." },
         { type: "p", text: "**Height.** Tiling over adds the thickness of a new tile and its adhesive bed. That height has to be absorbed somewhere: at door bottoms, at the step into the next room, under the dishwasher space, and where the tiles meet carpet or timber." },
@@ -743,6 +739,15 @@ window.SITE_CONFIG = {
         { type: "credit", text: "Building and Energy, Plumbing work in your home." },
         { type: "p", text: "Moving plumbing is also the single largest thing you can do to a bathroom budget. That is covered alongside [what it costs to tile a bathroom](tiling-cost-perth.html) in the cost guide." },
 
+        /* Added 8 Dec 2026 (v9) for shower tiler and the shower tile height
+           question. Replaces the FAQ on retiling a shower alone. 1800 mm is the
+           verified figure in the requirements list above. */
+        { type: "h2", text: "Shower tiling and retiling" },
+        { type: "p", text: "A shower is tiled in the same order as the rest of the bathroom, with less room for error: a sound substrate, a floor that falls to the waste, a cured membrane, then the tiles, grout and silicone." },
+        { type: "p", text: "**Retiling only the shower.** It can be done without touching the whole room. The shower is stripped back, rewaterproofed and retiled, provided the new membrane can be joined properly at its edge and you can live with how the new tiles meet the old. Whether that works depends on how the bathroom was built, which is a question for the tiler on site." },
+        { type: "p", text: "**How high the tiles go.** The 1800 mm in the requirements above is the minimum height for waterproofing the shower walls. It is not a tile height. Ask how high the tiles will run, and have it written into the quote, because tiling to the ceiling adds area and cuts." },
+        { type: "p", text: "What it costs to [retile a shower in Perth](tiling-cost-perth.html) is in the cost guide." },
+
         { type: "h2", text: "Choosing tiles for a wet area" },
         { type: "p", text: "Three things matter more than the look." },
         /* Claim register row 13, resolved 15 Sep 2026 under content-sourcing
@@ -865,7 +870,7 @@ window.SITE_CONFIG = {
           "How long the bathroom will be out of use, including membrane curing time",
           "What documentation you will get for the waterproofing"
         ] },
-        { type: "p", text: "Give every tiler the same brief. If one prices a full retile and another prices tiling over the existing floor, the difference between the two quotes tells you nothing useful. When tiling over is and is not an option is covered on our [floor tiling](floor-tiling-perth.html) page." },
+        { type: "p", text: "Give every tiler the same brief. If one prices a full retile and another prices tiling over the existing floor, the difference between the two quotes tells you nothing useful. When tiling over is and is not an option is covered on our page about [floor tiling in Perth](floor-tiling-perth.html)." },
 
         /* Added 8 Oct 2026 (draft v2). Builds this page's FAQPage schema.
            No slip resistance standard or rating named (claim register row 8
@@ -873,7 +878,7 @@ window.SITE_CONFIG = {
         { type: "h2", text: "Common questions" },
         { type: "faqs", items: [
           { q: "Can you tile over existing bathroom tiles?", a: "Not as a fix for anything wet. A new layer of tiles does nothing for the membrane underneath, and if that membrane has failed it hides the evidence. On the floor it also raises the level, which eats into the stepdown at the shower. On dry walls away from the shower, tiling over sound, well bonded tiles is sometimes possible, but every existing tile has to be checked first." },
-          { q: "Can a shower be retiled without redoing the whole bathroom?", a: "It can be. The shower can be stripped back, rewaterproofed and retiled on its own, provided the new membrane can be joined properly at the edge of the shower and you can live with how the new tiles meet the old. Whether that works in your bathroom depends on how it was built, which is a question for the tiler on site." },
+          { q: "How long does it take to tile a bathroom in Perth?", a: "Laying the tiles is rarely what sets the timetable. Removal, substrate preparation and membrane curing do, and a membrane cannot be tiled over early. Ask how long the bathroom will be out of use, including curing time." },
           { q: "Can I use different tiles in the shower and on the rest of the floor?", a: "Yes. Shower floors often use a smaller tile or a mosaic because it sits into the fall to the waste more easily, while the rest of the floor takes a larger format. Ask about slip resistance for the shower floor specifically, and how the change of tile will be finished where the two meet." },
           { q: "Can you regrout over existing grout?", a: "Not properly. Skimming new grout over the old is a common shortcut and it fails, because the new layer is too thin to bond or last. The old grout comes out first. Products exist to refresh grout that is sound but stained without a full rake out, but they are cosmetic and no use on grout that is cracking or letting water through." },
           { q: "Why does the grout in one corner keep cracking?", a: "Because the corner is a movement joint and grout is rigid. Internal corners and the wall to floor junction need a flexible sealant, not grout, and the cracking will keep returning however often it is regrouted. Cutting it out and siliconing it is a much smaller job than regrouting the whole surface." },
@@ -936,9 +941,10 @@ window.SITE_CONFIG = {
            to $75 / $75 to $120 are the labour table rows below, same
            publisher types. The old lead is kept as the next paragraph. */
         { type: "lead", text: "Published Perth figures put a tiler's labour for a standard floor at $42 to $94 per square metre (a cost guide site) or $55 to $75 (a Perth supplier), with bathroom work at $75 to $120. The tiles, taking up an old floor, preparation and waterproofing are priced on top, and they are usually where two quotes for the same room part company." },
-        /* [VERIFY] resolved: $3,000 to $65,000+, all 2026, figures file
-           Section 1 "The spread". */
-        { type: "p", text: "Whole bathroom renovations spread much further. Search for what one costs in Perth and you will find published figures from about $3,000 at the cosmetic end to $65,000 and beyond at the top. All of them were published in 2026, and all of them describe work in Perth." },
+        /* $5,000 (tradie marketplace, basic) to $65,000+ (cost guide site),
+           figures file Section 9. Was $3,000 until 8 Dec 2026: that figure is
+           a tiling-only price, not a renovation. */
+        { type: "p", text: "Whole bathroom renovations spread much further. Search for what one costs in Perth and you will find published figures from about $5,000 at the basic end to $65,000 and beyond at the top. All of them were on their publishers' pages when we collected them in 2026, and all of them describe work in Perth or WA." },
         { type: "p", text: "That is not because anyone is lying. It is because a builder, a tile supplier, a peak body, a tradie marketplace and a cost guide site all answer the same question from different positions, and use the same words for different jobs." },
         { type: "p", text: "This guide gives you the published numbers, tells you what kind of business published each one, and explains why they differ. Then it covers the costs that turn up after work starts, and the questions that make quotes comparable. None of these figures are our prices, and none of them were quoted for your job." },
 
@@ -952,38 +958,46 @@ window.SITE_CONFIG = {
            the "Hourly rates agree far better" paragraph that sat under the
            table; the floor one restates the lead and the FAQ. No figure was
            added. */
-        { type: "p", text: "Hourly, two Perth sources put a tiler at $50 to $90 and around $60, and a cost guide site at $52 to $105, typically $74. By the square metre, standard floor labour is published at $42 to $94 or $55 to $75, as the table below shows." },
+        { type: "p", text: "Hourly, two Perth sources put a tiler at $50 to $90 and around $60, and a cost guide site at $52 to $105, typically $74. By the square metre, standard floor labour is published at $42 to $94 or $55 to $75, as the table further down shows." },
+        /* Added 8 Dec 2026 (v11) for how much do tilers charge and the People
+           also ask hour and day questions. Day rate: cost guide site, figures
+           file Section 9. */
+        { type: "h3", text: "How much do tilers charge per hour or per day?" },
+        { type: "p", text: "A Perth supplier puts tilers at $50 to $90 an hour, a Perth builder at $45 to $60, and a cost guide site at $52 to $105. The cost guide site also gives a Perth day rate of $525 to $840, typically $660. Hourly and daily rates mostly apply to small jobs such as splashbacks and repairs. Floors and bathrooms are usually priced by the square metre." },
         /* Promoted from h3 to h2, 14 Nov 2026 (cost guide v9): the site's two
            largest queries, cost to tile floor and tiling a floor cost, sat
            under the tiler cost h2. Quote link added after the answer. */
         { type: "h2", text: "How much does it cost to tile a floor in Perth?" },
-        { type: "p", text: "For a standard floor, published Perth labour runs $42 to $94 per square metre (a cost guide site) or $55 to $75 (a Perth supplier), and the same supplier's general tile range adds $20 to $65 per square metre. Nationally, a guide puts a standard floor at $40 to $180 per square metre." },
+        { type: "p", text: "For a standard floor, published Perth labour runs $42 to $94 per square metre (a cost guide site) or $55 to $75 (a Perth supplier), and the same supplier's general tile range adds $20 to $65 per square metre. Nationally, a guide puts standard floor labour at $40 to $90 per square metre." },
+        /* Worked table, 8 Dec 2026 (v11), for cost to tile floor and tiling a
+           floor cost. Arithmetic on one Perth supplier's published rates,
+           labour $55 to $75 and tiles $20 to $65 per m2. Not a published price,
+           and the text says so. */
+        { type: "table", headers: ["Floor area", "Labour at $55 to $75 per m2", "Tiles at $20 to $65 per m2", "Together"], rows: [
+          ["10m2", "$550 to $750", "$200 to $650", "$750 to $1,400"],
+          ["20m2", "$1,100 to $1,500", "$400 to $1,300", "$1,500 to $2,800"],
+          ["50m2", "$2,750 to $3,750", "$1,000 to $3,250", "$3,750 to $7,000"]
+        ] },
+        { type: "p", text: "The totals are our arithmetic on that Perth supplier's published rates, not quotes. They leave out wastage, taking up an old floor, levelling and any pattern lay, and a small room can cost more per square metre than the rate suggests." },
         { type: "p", text: "[Get your floor tiling job quoted](#quote)" },
-        /* TODO (Brad): an h3 "How much does a tiler charge per day?" belongs
-           under the tiler cost answer (People also ask, SEO audit of 13 Nov
-           2026: pay per day, m2 per day). [VERIFY] no Perth day rate or daily
-           output figure is in cost-guide-perth-figures.md. Add the h3 only
-           once one is collected there with its publisher type and date. */
-        /* [VERIFY] resolved: all nine rows match figures file Section 2
-           (Perth supplier, Perth supplier bathroom, cost guide site, Perth tile
-           supplier, Perth builder, Perth tiler, tradie marketplace reclassified
-           in the second pass, national guide, calculator site). */
+        /* Rows re-collected 8 Dec 2026, figures file Section 9, except the
+           calculator site (Section 2). The Perth tiler row was cut: its page
+           could not be opened and its hourly rate had no source on file. */
         { type: "table", headers: ["Published by", "Floor, standard lay", "Wall", "Feature or wet area", "Hourly"], rows: [
           ["Perth supplier", "$55 to $75", "", "$90 to $150", "$50 to $90"],
           ["Perth supplier, bathroom work", "$75 to $120", "", "", "$60+"],
           ["Cost guide site", "$42 to $94, typically $63", "$42 to $105", "$84 to $180", "$52 to $105, typically $74"],
-          ["Perth tile supplier", "$40 to $150 supply and install", "", "", "around $60"],
-          ["Perth builder", "$45 to $150 install", "", "", ""],
-          ["Perth tiler", "$30 to $100 supply and install", "", "", "$50 to $90"],
-          ["Tradie marketplace", "$45 to $150", "", "", "$40 to $120"],
-          ["National guide", "$40 to $180", "$10 to $30 above floor", "", ""],
+          ["Perth tile supplier", "$45 to $65", "", "", "around $60"],
+          ["Perth builder", "$45 to $150", "", "", "$45 to $60"],
+          ["Tradie marketplace, national", "$45 to $150", "", "", "$45 to $150"],
+          ["National guide", "$40 to $90, typically $60", "$40 to $100", "$80 to $170", "$50 to $100"],
           ["Calculator site", "$82 to $148 supply and install. Bathroom $120 to $220", "", "", ""]
         ] },
         /* [VERIFY] resolved: $42 to $94 typically $63 (cost guide site,
            figures file Section 8, 10 Oct 2026) against $55 to $75 and $75 to
            $120 (Perth supplier), Section 2. "Roughly a quarter" checks: 42 is
            24% below 55. */
-        { type: "p", text: "Two things stand out. A cost guide site puts standard floor tiling labour in Perth at $42 to $94 per square metre, typically $63. A Perth supplier puts the same work at $55 to $75, and bathroom work at $75 to $120. The bottom of the first range sits roughly a quarter below the bottom of the second. Both were published this year and both say Perth." },
+        { type: "p", text: "Two things stand out. A cost guide site puts standard floor tiling labour in Perth at $42 to $94 per square metre, typically $63. A Perth supplier puts the same work at $55 to $75, and bathroom work at $75 to $120. The bottom of the first range sits roughly a quarter below the bottom of the second. Both are 2026 figures and both say Perth." },
 
         { type: "h3", text: "Tiles themselves" },
         /* [VERIFY] resolved: all four rows, figures file Section 3. */
@@ -996,25 +1010,24 @@ window.SITE_CONFIG = {
         { type: "p", text: "Tile choice is the part of the quote you control most directly, and the gap between the bottom and the top of that table is larger than most people expect." },
 
         { type: "h3", text: "Preparation, removal and repairs" },
-        /* [VERIFY] resolved: nine rows, figures file Section 3. "Replacing
-           individual tiles" is the file's "Tile replacement, $25 to $50 per m2,
-           Perth builder". The cost guide site's "Tile removal" row (added 29
+        /* Rows re-collected 8 Dec 2026, figures file Section 9. "Replacing
+           individual tiles, $25 to $50 per m2" was wrong: on the builder's page
+           that is the floor tile removal rate. The cost guide site's "Tile removal" row (added 29
            Oct 2026) is figures file Section 8, 10 Oct 2026. */
         { type: "table", headers: ["Item", "Published figure", "Published by"], rows: [
-          ["Self-levelling compound", "$25 to $40 per m2", "National guide"],
+          ["Surface levelling", "$20 to $40 per m2", "Perth supplier"],
           ["Waterproofing, per m2", "$37 to $84 per m2", "Cost guide site"],
-          ["Waterproofing, per m2", "$40 to $70 per m2 plus certificate", "National guide"],
-          ["Waterproofing, per project", "adds $500 to $1,500", "Perth builder"],
+          ["Waterproofing, per bathroom", "$500 to $1,000", "Perth supplier"],
+          ["Waterproofing, per room", "$500 to $1,500", "Perth builder"],
           ["Tile removal", "$21 to $58 per m2, typically $37", "Cost guide site"],
-          ["Tile removal and demolition", "$30 to $60 per m2", "National guide"],
-          ["Replacing individual tiles", "$25 to $50 per m2", "Perth builder"],
+          ["Tile removal and disposal", "$25 to $50 per m2", "Perth supplier"],
+          ["Replacing a single tile", "$150 to $300 for the first, $80 to $150 for each extra tile in the same visit", "Perth builder"],
           ["Minor tile repair call-out", "$150 to $250", "Perth builder"],
-          ["Pattern or diagonal lay premium", "20 to 40% on labour", "National guide"],
+          ["Straight lay instead of herringbone", "saves 20 to 40% on labour", "Perth supplier"],
           ["Wastage allowance", "10 to 15%, higher for diagonal and herringbone", "Multiple"]
         ] },
-        /* [VERIFY] resolved: Section 3 and its note on the two waterproofing
-           figures (different units, not a range). */
-        { type: "p", text: "Waterproofing is quoted two different ways. A cost guide site prices it per square metre at $37 to $84 in Perth, close to the national $40 to $70. A Perth builder prices it per project at $500 to $1,500. Those are not a range, they are two different units, and a quote that gives you one is not comparable to a quote that gives you the other. Ask which you are being given." },
+        /* Figures file Section 9. Different units, not a range. */
+        { type: "p", text: "Waterproofing is quoted two different ways. A cost guide site prices it per square metre at $37 to $84 in Perth. A Perth supplier prices it per bathroom at $500 to $1,000, and a Perth builder per room at $500 to $1,500. Those are not a range, they are two different units, and a quote that gives you one is not comparable to a quote that gives you the other. Ask which you are being given." },
 
         /* Added 29 Oct 2026 (cost guide v8), from the SEO audit of 29 Oct
            2026: tile removal, demolition and removal price queries had no
@@ -1022,11 +1035,11 @@ window.SITE_CONFIG = {
            site's Perth tiling page, figures file Section 8 (10 Oct 2026). The
            national guide and asbestos figures restate rows on this page. */
         { type: "h3", text: "How much does tile removal cost in Perth?" },
-        { type: "p", text: "A cost guide site puts tile removal in Perth at $21 to $58 per square metre, typically $37, and a national guide puts it at $30 to $60. Tip fees sit on top, and skip pricing follows weight. In a home built before 1990, an old vinyl floor or the sheeting behind wall tiles can contain asbestos, and if anything is suspected it gets tested before it is broken up. A Perth renovation company puts licensed asbestos removal at $2,000 to $8,000 per room. Whether the old floor has to come up at all is covered on our [floor tiling](floor-tiling-perth.html) page." },
+        { type: "p", text: "A cost guide site puts tile removal in Perth at $21 to $58 per square metre, typically $37, and a Perth supplier puts removal and disposal at $25 to $50. Check whether tip fees are in the rate you are quoted, because skip pricing follows weight. In a home built before 1990, an old vinyl floor or the sheeting behind wall tiles can contain asbestos, and if anything is suspected it gets tested before it is broken up. A Perth renovation company puts licensed asbestos removal at $2,000 to $8,000 for a bathroom or kitchen. Whether the old floor has to come up at all is covered on our page about [floor tiling in Perth](floor-tiling-perth.html)." },
 
         { type: "h3", text: "Whole jobs" },
         /* [VERIFY] resolved: $7,500 to $18,500 Perth supplier (Section 3);
-           around $6,000 for 100m2 Perth specialist (Section 2b). */
+           around $6,000 for 100m2 Perth specialist (Section 9). */
         { type: "table", headers: ["Job", "Published figure", "Published by"], rows: [
           ["Around 100m2 of house flooring, supply and install", "$7,500 to $18,500", "Perth supplier"],
           ["Around 100m2 of house flooring", "around $6,000", "Perth specialist"]
@@ -1053,24 +1066,24 @@ window.SITE_CONFIG = {
            bathroom tiling cost (90 a month, Perth, Google Ads estimate). No
            figure changed. */
         { type: "h2", text: "How much does it cost to tile a bathroom in Perth?" },
-        { type: "p", text: "For bathroom tiling on its own, three Perth sources of three different types land on roughly $3,000 to $6,500 for a standard bathroom, and a cost guide site puts it at $2,950 to $7,900, typically $5,250, excluding waterproofing. Per square metre, a Perth supplier puts bathroom tiling labour at $75 to $120, above the $55 to $75 the same supplier gives for a standard floor." },
+        { type: "p", text: "For bathroom tiling on its own, three Perth sources of three different types land on roughly $3,000 to $6,500 for a standard bathroom, and a cost guide site puts it at $2,950 to $7,900, typically $5,250, excluding waterproofing. For labour only, the same cost guide site gives $1,575 to $4,725, typically $3,150. Per square metre, a Perth supplier puts bathroom tiling labour at $75 to $120, above the $55 to $75 the same supplier gives for a standard floor." },
         { type: "p", text: "[Get your bathroom tiling quoted](#quote)" },
         /* h3 added 29 Oct 2026 (cost guide v8): retile bathroom queries sat at
            74 to 79 with the answer mid-section, and "how much does it cost to
-           retile a shower" is a People also ask question. No shower-only
-           figure exists in the figures file, so the shower paragraph says so
-           rather than giving one. */
+           retile a shower" is a People also ask question. The shower-only
+           figure was added 8 Dec 2026, figures file Section 9. */
         { type: "h3", text: "How much does it cost to retile a bathroom or a shower?" },
-        { type: "p", text: "A retile costs more than tiling a new room because the old tiles come up first, at $30 to $60 per m2 in a national guide, and the waterproofing is redone, quoted either per m2 or per project. The sources for each figure are in the tables on this page. What the job involves, and how to get it quoted by a [bathroom tiler in Perth](bathroom-tiling-perth.html), is on our bathroom page." },
-        { type: "p", text: "No source we collected publishes a price for retiling a shower on its own. The shower is stripped back, rewaterproofed and retiled, and each of those parts is priced in the tables above. Whether a shower can be done without the rest of the room is covered under [bathroom tiling](bathroom-tiling-perth.html)." },
+        { type: "p", text: "A retile costs more than tiling a new room because the old tiles come up first, at $25 to $50 per m2 according to a Perth supplier, and the waterproofing is redone, quoted either per m2 or per room. The sources for each figure are in the tables on this page. What the job involves, and how to get it quoted by a [bathroom tiler in Perth](bathroom-tiling-perth.html), is on our bathroom page." },
+        { type: "p", text: "For a shower on its own, stripped out, waterproofed and retiled on the same layout, a cost guide site gives $5,000 to $9,050 in Perth, typically $6,400. A new frameless screen is extra. Whether a shower can be done without the rest of the room is covered under [shower tiling and retiling](bathroom-tiling-perth.html)." },
 
         { type: "h2", text: "Bathroom renovation in Perth, side by side" },
-        { type: "p", text: "Tiling is one trade inside a bathroom renovation, so the total is the number most people search for first. Here is what Perth and WA sources published in 2026." },
-        /* [VERIFY] resolved: all ten rows, figures file Section 1. The Perth
+        { type: "p", text: "Tiling is one trade inside a bathroom renovation, so the total is the number most people search for first. Here is what Perth and WA sources had on their pages in 2026." },
+        /* Re-collected 8 Dec 2026, figures file Section 9. The HIA and
+           marketplace averages are second-hand: no original was found. The Perth
            builder's second figure set is deliberately not used. */
         { type: "table", headers: ["Published by", "Published figure"], rows: [
-          ["Peak body (HIA)", "WA average around $26,000"],
-          ["Tradie marketplace", "Perth average around $15,667"],
+          ["Perth supplier, citing HIA", "WA average around $26,000"],
+          ["Perth supplier, citing a tradie marketplace", "Perth average around $15,667"],
           ["Cost guide site", "Basic $10,500 to $21,000. Mid-range $21,000 to $36,750, typically $28,350. Premium $36,750 to $57,750"],
           ["Perth builder", "Basic $10,500 to $21,000. Mid-range $21,000 to $36,750. Premium $36,750 to $57,750"],
           ["Perth supplier", "$8,000 to $30,000+, with most landing $15,000 to $28,000"],
@@ -1078,49 +1091,47 @@ window.SITE_CONFIG = {
           ["Perth renovator", "$15,000 to $35,000 standard, $50,000+ in the western suburbs"],
           ["Perth renovation company", "$25,000 to $50,000+"],
           ["Tradie marketplace", "Basic $5,000 to $10,000. Average $10,000 to $15,000. Full overhaul $15,000 to $25,000"],
-          ["National guide", "WA $15,000 to $27,000. Regional WA $13,000 to $23,000"]
+          ["National guide", "Perth $18,000 to $28,000"]
         ] },
         /* [VERIFY] resolved: the four mid-range figures, figures file Section 1
            "Three mid-range figures to put side by side". */
-        { type: "p", text: "Narrow that to one description, a mid-range bathroom, and four sources still give four answers: around $15,667 from a tradie marketplace, around $26,000 from a peak body, around $28,350 from a cost guide site, and $21,000 to $36,750 from a Perth builder. Same room, same year, same city." },
+        { type: "p", text: "Look for the middle of the market and you still get four answers: around $15,667 from a tradie marketplace and around $26,000 from HIA, both as quoted by a Perth supplier, around $28,350 from a cost guide site, and $21,000 to $36,750 from a Perth builder. The two averages are not labelled mid-range, but they are the figures people compare one against." },
 
         { type: "h3", text: "What each figure actually covers" },
-        { type: "p", text: "Most of the gap in that table comes down to whether each source says what its figure includes." },
-        /* [VERIFY] resolved: all nine rows, figures file Section 1 scope
-           disclosure table. */
+        { type: "p", text: "Much of the gap in that table comes down to what each figure includes, and whether the source says." },
+        /* Rebuilt 8 Dec 2026 from each publisher's page, figures file Section
+           9. The earlier table had no source on file, and most publishers now
+           say more about scope than it credited. Counts: six Yes, one Partly,
+           two No. Keep the paragraph below in step. */
         { type: "table", headers: ["Published by", "Does it state the scope?", "What it says"], rows: [
-          ["Peak body (HIA)", "No", "A WA average, no inclusions listed"],
-          ["Tradie marketplace", "No", "A Perth average of jobs booked through the platform"],
-          ["Tradie marketplace", "Partly", "Tiers labelled basic, average and full overhaul"],
-          ["Cost guide site", "Partly", "Basic, mid-range and premium tiers, with basic described as a cosmetic refresh or no-frills job"],
-          ["Cost guide site", "Partly", "Budget, mid and luxury tiers, described by fixture grade"],
-          ["Perth builder", "Yes", "Tiers set by fixture and finish grade"],
-          ["Perth supplier", "Yes", "Notes that a layout change or premium finishes push past $30,000"],
-          ["Perth renovator", "Partly", "Separates standard work from western suburbs work"],
-          ["Perth renovation company", "No", "A single range, no inclusions listed"]
+          ["Perth supplier, citing HIA", "No", "A WA average, no inclusions listed"],
+          ["Perth supplier, citing a tradie marketplace", "No", "A Perth average, no inclusions listed"],
+          ["Tradie marketplace", "Partly", "Basic, mid-range and high-end tiers, described by example"],
+          ["Cost guide site", "Yes", "Tiers by fitting grade, with trades and fixtures priced line by line"],
+          ["Cost guide site", "Yes", "Budget is a retile and fixture swap. Mid-range is a full strip-out"],
+          ["Perth builder", "Yes", "Tiers set by fixtures, tiles and layout change"],
+          ["Perth supplier", "Yes", "Budget keeps the layout. A layout change or premium fittings starts at $30,000"],
+          ["Perth renovator", "Yes", "A line by line breakdown by trade"],
+          ["Perth renovation company", "Yes", "Three tiers with the fixtures and trades listed"]
         ] },
-        /* Counts match the table above and the figures file: two "Yes" rows
-           (Perth builder, Perth supplier), three "No" rows (HIA, the hipages
-           marketplace row, the renovation company). The v2 draft had the two
-           counts swapped; corrected on Brad's instruction, 13 Sep 2026. */
-        { type: "p", text: "Two of nine state their scope plainly. Three state nothing at all. When a figure does not say whether it includes demolition, plumbing changes, fixtures, tiling or making good, comparing it to another figure is guesswork, and the $15,667 against $36,750 gap is mostly that guesswork made visible." },
+        { type: "p", text: "Six of the nine say what their figure covers, and they do not cover the same job. One budget tier is a retile and new fixtures, while another starts with every licensed trade included. The two averages say nothing about what is in them. Until you know whether a figure includes demolition, plumbing changes, fixtures, tiling and making good, comparing it with another one is guesswork." },
 
         { type: "h3", text: "Tiling on its own tells a different story" },
-        { type: "p", text: "Ask the narrower question, what does it cost to tile a bathroom rather than renovate one, and the published figures stop disagreeing." },
-        /* [VERIFY] resolved: all four rows, figures file Section 2b. */
+        { type: "p", text: "Ask the narrower question, what does it cost to tile a bathroom rather than renovate one, and the published figures come much closer together." },
+        /* Re-collected 8 Dec 2026, figures file Section 9. */
         { type: "table", headers: ["Published by", "Published figure", "Scope stated"], rows: [
-          ["Perth supplier", "$2,000 to $7,000. For 25 to 30m2 of tiled surface, $4,500 to $6,500", "Complete tiling job, supply and install"],
-          ["Perth tile supplier", "$3,000 to $6,000", "Standard 28m2 bathroom, material and labour"],
-          ["Perth specialist", "$3,000 to $6,000", "Not detailed"],
+          ["Perth supplier", "$2,000 to $7,000. For 25 to 30m2 of tiled surface, $4,500 to $6,500", "Supply and install. One of its pages includes waterproofing, another adds it"],
+          ["Perth tile supplier", "$3,000 to $6,000 in its text, $4,500 to $7,000 in its table", "Standard 28m2 bathroom, waterproofing extra"],
+          ["Perth specialist", "$3,000 to $6,000", "Most bathrooms, about 28m2 of floor and wall"],
           ["Cost guide site", "$2,950 to $7,900, typically $5,250", "Supply and install, excluding waterproofing"],
           ["Cost guide site", "$1,575 to $4,725", "Labour only, floor and walls"]
         ] },
-        { type: "p", text: "Three Perth sources of three different types land on roughly $3,000 to $6,500 for tiling a standard bathroom, and a cost guide site's $2,950 to $7,900 sits around them. The renovation figures for the same room ranged from $15,667 to $36,750." },
+        { type: "p", text: "Three Perth sources of three different types land on roughly $3,000 to $6,500 for tiling a standard bathroom, and a cost guide site's $2,950 to $7,900 sits around them. They are not fully independent, because the supplier's page cites the tile supplier. The renovation figures for the same room ranged from $15,667 to $36,750." },
         { type: "p", text: "The last row is not a contradiction either, once you read the scope. It is labour only, with the tiles and materials left out, while the first row is supply and install. Different job, stated plainly, different number." },
         { type: "p", text: "That is the whole lesson of this page in one table. Figures converge when the scope is defined and scatter when it is not. Tiling is a defined scope. Renovation is not." },
 
         { type: "h2", text: "Why the numbers disagree so much" },
-        { type: "p", text: "These reasons matter more than any one figure on this page. The bathroom tiling figures agree with each other and the renovation figures do not, and these are the reasons, roughly in order of how much of the gap each one explains." },
+        { type: "p", text: "These reasons matter more than any one figure on this page. The bathroom tiling figures sit close together and the renovation figures do not, and these are the reasons, roughly in order of how much of the gap each one explains." },
         { type: "p", text: "**Different scopes wearing the same label.** This is most of it. \"Mid-range bathroom renovation\" is not a defined scope. For one publisher it means new tiles, new vanity, same layout and same plumbing. For another it includes moving the shower, replacing the bath and rewiring. The words are identical and the jobs are not. \"Tiling a bathroom\" leaves far less room to differ, which is why those figures land within a few thousand dollars of each other." },
         { type: "p", text: "**Who is writing, and about whose customers.** A tradie marketplace reports what the jobs booked through it cost, and small jobs book more easily online than large ones, so its average sits low. A renovation company quoting full turnkey projects reports the customers who reach it, and its floor sits above the marketplace's ceiling. Neither is wrong about its own book." },
         /* [VERIFY] resolved: $126 cost guide site; $50 to $90 from the Perth
@@ -1128,7 +1139,7 @@ window.SITE_CONFIG = {
         { type: "p", text: "**Some cost pages are not built from jobs at all.** Programmatic cost guide sites publish a figure for every city and every trade. The Perth number and the Adelaide number are often generated by the same process, adjusted by a factor. They can also move between one month and the next: between our September and October 2026 checks, the cost guide site quoted on this page moved its standard floor rate from $37 to $42 per square metre and its hourly rate from $126 to $52 to $105." },
         { type: "p", text: "**Fixtures shift the total more than the tiling does.** A change of tapware, a frameless screen, a stone top or a freestanding bath can move a bathroom total by thousands without changing the tiling scope by a square metre. Two quotes for the same tiling work can be $10,000 apart on fixtures alone." },
         { type: "p", text: "**Averages hide the shape of the distribution.** A single average across budget refreshes and western suburbs rebuilds describes almost nobody's actual bathroom." },
-        { type: "p", text: "**What to do with that.** Stop looking for the right number for a bathroom renovation, because there is not one. Break your job into defined scopes, price each one, and add them up. The bathroom tiling figures above show that a defined scope produces a usable number even from unrelated sources. It is also exactly what you should ask a tiler to give you in writing, as set out under getting a Perth tiling quote you can compare, below." },
+        { type: "p", text: "**What to do with that.** Stop looking for the right number for a bathroom renovation, because there is not one. Break your job into defined scopes, price each one, and add them up. The bathroom tiling figures above show that a defined scope produces a usable number. It is also exactly what you should ask a tiler to give you in writing, as set out under getting a Perth tiling quote you can compare, below." },
         /* TODO (Brad): "labour is roughly half the job" is a Canberra line. No
            Perth published source for it in the figures file. Dropped from this
            section rather than carried across unsourced. */
@@ -1147,8 +1158,8 @@ window.SITE_CONFIG = {
            $250+ premium stone (cost guide site), Section 3. */
         { type: "p", text: "Large format tiles need a flatter substrate and more careful setting. Mosaics are slow. Natural stone needs sealing and is less forgiving. Budget ceramic starts around $20 per square metre to supply and premium stone reaches $260, according to a Perth supplier and a cost guide site respectively." },
         { type: "h3", text: "The layout" },
-        /* [VERIFY] resolved: 20 to 40% labour, national guide, Section 3. */
-        { type: "p", text: "A straight lay is the baseline. Diagonal, herringbone and brick bond patterns add cutting and wastage, and a national guide puts the extra labour at 20 to 40 per cent." },
+        /* 20 to 40% labour, Perth supplier, figures file Section 9. */
+        { type: "p", text: "A straight lay is the baseline. Diagonal, herringbone and brick bond patterns add cutting and wastage. A Perth supplier says choosing a straight lay over herringbone can cut labour by 20 to 40 per cent." },
         { type: "h3", text: "The substrate, which is where the money hides" },
         { type: "p", text: "A flat, sound, dry substrate is cheap to tile. One that needs grinding, patching or self-levelling is not, and nobody knows which one you have until the old floor comes up." },
         { type: "h3", text: "Wet areas" },
@@ -1167,10 +1178,10 @@ window.SITE_CONFIG = {
         { type: "p", text: "If the bathroom sits on a concrete slab, moving a shower, a vanity or a floor waste means cutting the slab first. A Perth supplier puts that at $2,000 to $6,000 per plumbing point. It is a concrete job before it is a plumbing job, and it happens before any tiling starts." },
         { type: "p", text: "If the floor is suspended timber, the same change is a different job and usually a cheaper one, because the pipework is reached from below rather than cut out of the structure." },
         { type: "p", text: "Either way, this is the strongest argument for keeping the existing layout. A bathroom that keeps its plumbing where it is can absorb a much better tile budget for the same total." },
-        /* [VERIFY] resolved: Master Builders WA, 8 to 15%, figures file
-           Section 1 (budgets vs eastern states) and Section 4 (materials).
-           Note the file records it as reached via a secondary site. */
-        { type: "p", text: "**Freight.** Master Builders WA puts the freight component at 8 to 15 per cent on WA renovation budgets compared with the eastern states." },
+        /* Figures file Section 9. Was attributed to Master Builders WA until
+           8 Dec 2026: no original was found, and the site that credited it no
+           longer carries the figure. */
+        { type: "p", text: "**Freight.** A Perth builder says freight into WA can add 8 to 15 per cent to a renovation compared with the eastern states, and a cost guide site allows 8 to 12 per cent on bathroom materials." },
         /* [VERIFY] resolved: 10 to 20% above Melbourne, cost guide site,
            Section 4. */
         { type: "p", text: "**Labour.** A cost guide site puts Perth labour 10 to 20 per cent above Melbourne, attributing it to mining and FIFO competition for trades. That is one publisher's claim rather than a settled number." },
@@ -1184,8 +1195,8 @@ window.SITE_CONFIG = {
         { type: "h2", text: "The costs people do not budget for" },
         /* [VERIFY] resolved: wastage 10 to 15%, Section 3. */
         { type: "p", text: "**Wastage.** Order 10 to 15 per cent over the measured area, and more for diagonal or herringbone. Running out mid-job and finding a different dye lot is worse than over-ordering." },
-        /* [VERIFY] resolved: $30 to $60 per m2, national guide, Section 3. */
-        { type: "p", text: "**Removal and disposal.** Tile removal is published at $30 to $60 per square metre by a national guide, and tip fees sit on top. Tile and mortar waste is heavy, and skip pricing follows weight. When an old floor can stay and when it has to come up is covered on our [floor tiling](floor-tiling-perth.html) page." },
+        /* $25 to $50 per m2, Perth supplier, figures file Section 9. */
+        { type: "p", text: "**Removal and disposal.** Tile removal and disposal is published at $25 to $50 per square metre by a Perth supplier. Tile and mortar waste is heavy, and skip pricing follows weight. When an old floor can stay and when it has to come up is covered on our [floor tiling](floor-tiling-perth.html) page." },
         { type: "p", text: "**What demolition reveals.** Rot, movement, failed old waterproofing or a substrate that will not take a new floor. None of it is visible when the quote is written, which is why quotes carry variation clauses." },
         /* [VERIFY] resolved for the price: $2,000 to $8,000 per room, Perth
            renovation company, Section 4 ("pair with the WorkSafe WA rule").
@@ -1194,7 +1205,7 @@ window.SITE_CONFIG = {
            row 10, verified there on 15 Sep 2026 (HealthyWA and WorkSafe WA),
            with "before 1990" and HealthyWA's product list in place of the
            draft's "late 1980s" and "tile beds". Keep all three in step. */
-        { type: "p", text: "**Asbestos in older Perth homes.** In homes built before 1990, the sheeting behind wall tiles, bathroom wall panels and old vinyl floor tiles can contain asbestos. WorkSafe WA treats removing any quantity of friable asbestos, or more than 10 square metres of non-friable asbestos, as licensed asbestos removal work, and WorkSafe has to be notified at least five days before it starts. A Perth renovation company puts licensed removal at $2,000 to $8,000 per room. If anything is suspected, work stops and it gets tested before it gets cut." },
+        { type: "p", text: "**Asbestos in older Perth homes.** In homes built before 1990, the sheeting behind wall tiles, bathroom wall panels and old vinyl floor tiles can contain asbestos. WorkSafe WA treats removing any quantity of friable asbestos, or more than 10 square metres of non-friable asbestos, as licensed asbestos removal work, and WorkSafe has to be notified at least five days before it starts. A Perth renovation company puts licensed removal at $2,000 to $8,000 for a bathroom or kitchen. If anything is suspected, work stops and it gets tested before it gets cut." },
         /* [VERIFY] resolved: $3,000 to $7,000, Perth renovation company,
            Section 4. */
         { type: "p", text: "**Old pipework.** A Perth renovation company puts replacing galvanised steel pipe in a bathroom zone at $3,000 to $7,000. It is not tiling work, but it is discovered during tiling work." },
@@ -1231,7 +1242,7 @@ window.SITE_CONFIG = {
         /* Act and regulation names are italic in the draft. The block renderer
            supports bold only, so they render roman. Words unchanged. */
         { type: "p", text: "This part is not a matter of opinion, and most homeowners do not know it." },
-        { type: "p", text: "The Home Building Contracts Act 1991 (WA) covers fixed-price home building contracts between $7,500 and $500,000, and it names tiling explicitly as home building work. It applies whether or not the contractor is a registered builder." },
+        { type: "p", text: "The Home Building Contracts Act 1991 (WA) covers fixed-price home building contracts between $7,500 and $500,000, and the regulator's guide to the Act lists tiling work for a kitchen or bathroom among the work it covers. It applies whether or not the contractor is a registered builder." },
         { type: "p", text: "Where it applies:" },
         /* Claim register row 11, sourced 10 Oct 2026: wa.gov.au "Building
            dispute resolution" (last updated 25 June 2026). A home building
@@ -1243,11 +1254,15 @@ window.SITE_CONFIG = {
         { type: "ul", items: [
           "The contract must be in writing and signed by both parties.",
           "The deposit is capped at 6.5 per cent of the contract price.",
-          "Progress payments can only be claimed for work actually carried out.",
+          "Progress payments can only be claimed for work already done or materials already supplied.",
           "Complaints can be made to the Building Commissioner, through Building and Energy, generally within three years of the contract or of the cause of the dispute."
         ] },
-        { type: "p", text: "Separately, building work valued at $20,000 or more that requires a building permit must be carried out by a registered builder, and home indemnity insurance is required for permit-requiring work over $20,000. Whether a permit is needed depends on the scope of the work, not its cost. Schedule 4 of the Building Regulations 2012 lists the exempt work." },
+        { type: "p", text: "Separately, home building work that needs a building permit and is valued at more than $20,000 must be carried out by a registered builder. Home indemnity insurance is compulsory for residential building work above $20,000, apart from associated work on its own, such as a pool or landscaping. Whether a permit is needed depends on the scope of the work, not its cost. Schedule 4 of the Building Regulations 2012 lists the exempt work." },
         { type: "p", text: "And the line worth remembering regardless: under section 37(2) of the Building Act 2011, where building work is done without a building permit, the owner must ensure the finished work complies with every building standard that applies to it. A small job is not an exempt job." },
+        /* Sources read 8 Dec 2026 (claim register rows 7, 12 and 13). The Act's
+           own text does not contain the word tiling; the regulator's guide
+           does. */
+        { type: "credit", text: "Building and Energy, [Home Building Contracts Act guide](https://www.wa.gov.au/media/56360/download) and [Top 10 Tips](https://www.wa.gov.au/system/files/2025-12/2510357_building_and_energys_top_10_tips.pdf); [Building dispute resolution](https://www.wa.gov.au/government/multi-step-guides/building-dispute-resolution); Building Act 2011 (WA), section 37; Building Regulations 2012 (WA), Schedule 4. Contract, deposit, builder registration and insurance rules checked 8 December 2026." },
 
         /* Canberra pattern. Advice only, no new figures: the one price below
            is the slab figure already given under What makes Perth different. */
@@ -1267,15 +1282,14 @@ window.SITE_CONFIG = {
           { q: "How much does a tiler charge per square metre in Perth?", a: "Published Perth figures vary widely. A Perth supplier puts standard floor tiling at $55 to $75 per square metre and bathroom work at $75 to $120, while a cost guide site puts standard floor labour at $42 to $94. A small room costs more per square metre than a large one, because a small floor is mostly cuts and edges." },
           /* Added 8 Oct 2026 (draft v3) for "tiling a floor cost" and "cost to
              tile floor". Every figure is already on this page: Perth supplier
-             labour and general tile range, Perth tiler supply and install,
-             national guide removal. */
-          { q: "What does it cost to tile a floor in Perth, including the tiles?", a: "Add the tile to the labour. A Perth supplier puts standard floor labour at $55 to $75 per square metre and its general tile range at $20 to $65 on top of that. Figures that already include the tile vary just as much: a Perth tiler publishes $30 to $100 per square metre for supply and install. If an old floor has to come up first, a national guide puts removal at $30 to $60 per square metre, before tip fees. Whether it has to come up at all is covered on our [floor tiling](floor-tiling-perth.html) page." },
+             labour, general tile range and removal (figures file Section 9). */
+          { q: "What does it cost to tile a floor in Perth, including the tiles?", a: "Add the tile to the labour. A Perth supplier puts standard floor labour at $55 to $75 per square metre and its general tile range at $20 to $65 on top of that. That comes to $75 to $140 per square metre before wastage and preparation. If an old floor has to come up first, the same supplier puts removal and disposal at $25 to $50 per square metre. Whether it has to come up at all is covered on our [floor tiling](floor-tiling-perth.html) page." },
           { q: "Why are my tiling quotes so different?", a: "Almost always because they cover different scopes. Removal, disposal, substrate preparation, waterproofing and trims are the usual differences. Give each tiler the same written brief, ask for a line by line breakdown, and most of the gap becomes visible." },
-          { q: "What does it cost to tile a bathroom, as opposed to renovating one?", a: "Three Perth sources of different types land on roughly $3,000 to $6,500 for tiling a standard bathroom. Published renovation figures for the same room run from $15,667 to $36,750, because they include plumbing, fixtures and other trades, and most of them do not say which." },
+          { q: "What does it cost to tile a bathroom, as opposed to renovating one?", a: "Three Perth sources of different types land on roughly $3,000 to $6,500 for tiling a standard bathroom. Published renovation figures for the same room run from $15,667 to $36,750, because they include plumbing, fixtures and other trades, and they do not all include the same ones." },
           { q: "What does it cost to regrout a shower in Perth?", a: "Two Perth specialists advertise from $250 and from $550, and a national guide puts the average at around $1,500. A \"from\" price is a starting point, not a quote. If the membrane behind the grout has failed, regrouting is the wrong repair. See [bathroom tiling](bathroom-tiling-perth.html)." },
           { q: "Does moving the plumbing add much to a bathroom?", a: "Yes, particularly on a slab. Moving a shower, vanity or floor waste on a concrete slab means cutting the slab first, and a Perth supplier puts that at $2,000 to $6,000 per plumbing point, before any tiling starts." },
           { q: "How much extra tile should I buy?", a: "Allow 10 to 15 per cent over the measured area, and more for diagonal or herringbone layouts, which produce more cuts. Keep the spares: a later repair depends on a matching tile, and colour can shift between batches." },
-          { q: "How much deposit can a tiler ask for in WA?", a: "Where the Home Building Contracts Act 1991 (WA) applies, which is fixed-price home building contracts between $7,500 and $500,000, the deposit is capped at 6.5 per cent of the contract price. The Act names tiling as home building work, and the contract must be in writing and signed by both parties." }
+          { q: "How much deposit can a tiler ask for in WA?", a: "Where the Home Building Contracts Act 1991 (WA) applies, which is fixed-price home building contracts between $7,500 and $500,000, the deposit is capped at 6.5 per cent of the contract price. The regulator's guide lists kitchen and bathroom tiling as work the Act covers, and the contract must be in writing and signed by both parties." }
         ] },
 
         /* Form added 28 Oct 2026 (v7): the page carried most of the site's
@@ -1356,7 +1370,7 @@ window.SITE_CONFIG = {
        (read the rule, not a summary of it). The other half
        of it is the voicemail greeting: sites.greeting_audio_url AND
        sites.greeting_text must carry the same notice. */
-    reassurance: "No spam and no obligation. Your details go to a local tiler so they can quote your job - the contractor pays for the enquiry, you do not. We never sell your details or add you to a marketing list. [How we handle your information](privacy.html).",
+    reassurance: "No spam and no obligation. Your details go to a local tiler so they can quote your job - the contractor pays for the enquiry, you do not. Your details go to no other tiler, advertiser or data broker, and you are not added to a marketing list. [How we handle your information](privacy.html).",
     /* Enquiry categories, taken from the four headings of the home draft's
        "What we can get quoted" section. services[] is a list of pages and
        includes the cost guide, which is not a job. */

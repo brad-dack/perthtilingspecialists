@@ -101,7 +101,7 @@ greeting follows the portfolio pattern and does not (decision, 5 October 2026).
 
 **Form notice** (`contact.reassurance`, rendered above every form on the site):
 
-No spam and no obligation. Your details go to a local tiler so they can quote your job - the contractor pays for the enquiry, you do not. We never sell your details or add you to a marketing list. [How we handle your information](privacy.html).
+No spam and no obligation. Your details go to a local tiler so they can quote your job - the contractor pays for the enquiry, you do not. Your details go to no other tiler, advertiser or data broker, and you are not added to a marketing list. [How we handle your information](privacy.html).
 
 **Voicemail greeting** (`sites.greeting_text`, and the MP3 at
 `sites.greeting_audio_url`). The wording below is what migration 018 inserts:

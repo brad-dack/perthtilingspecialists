@@ -1,6 +1,6 @@
 # Home: /
 
-Status: APPROVED | v6, Brad, 16 November 2026 ("Approve both"). v5 14 November 2026 ("All 11 rows now"). v4 approved by Brad on 28 October 2026, v3 on 16 October 2026, v2 on 10 October 2026
+Status: APPROVED | v7, Brad, 8 December 2026 ("do all except 7"). v6, Brad, 16 November 2026 ("Approve both"). v5 14 November 2026 ("All 11 rows now"). v4 approved by Brad on 28 October 2026, v3 on 16 October 2026, v2 on 10 October 2026
 
 ## Head
 
@@ -21,6 +21,11 @@ committed. The zip and the scratchpad are both gone. `config.js`
 Structure as shipped: lead, a routing block ("Start with what you actually
 need") covering the three situations a reader is in, how the site works, what
 we can get quoted, FAQs about tiling jobs, and the enquiry form at `#quote`.
+
+## Draft v7, 8 December 2026
+
+From the SEO audit of 8 December 2026 (Search Console 8 November to 5 December 2026, Australia). Head unchanged.
+- The FAQ "How long does it take to tile a bathroom in Perth?" moves to the bathroom page, which owns the subject.
 
 ## Draft v6, 16 November 2026
 

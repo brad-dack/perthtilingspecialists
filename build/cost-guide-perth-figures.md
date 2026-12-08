@@ -168,3 +168,50 @@ Notes:
   example.
 - The other cost guide site (Leadkit) and all other publishers were not
   re-checked. Review date for the whole file stays 12 September 2027.
+
+---
+
+## 9. Re-collection, 8 December 2026
+
+**Why.** The cost guide's comments cited a "Section 2b" and a scope table in
+Section 1. Neither was ever in this file: the committed copy is the 12 September
+version, and the 13 September update it cites is lost. Every figure below was
+read on the publisher's own page on 8 December 2026. This section supersedes
+sections 1 to 4 wherever they give the same publisher and item.
+
+| Publisher type | Figures read | Page date | Real source (internal only) |
+|---|---|---|---|
+| Perth supplier | Labour per m2: straight lay $55 to $75, pattern $90 to $150, wet areas $90 to $120. Hourly $50 to $90, for small jobs such as splashbacks and repairs. Tiles roughly $20 to $65. Removal $25 to $50. Levelling $20 to $40. Waterproofing $500 to $1,000. 25 to 30 m2 bathroom $4,500 to $6,500, before waterproofing. 100 m2 house $7,500 to $18,500. Straight lay instead of herringbone cuts labour 20 to 40% | updated 19 Aug 2026 | discount.com.au/tiles/tiling-costs-perth/ |
+| Perth supplier | Tiling a bathroom $2,000 to $7,000; 25 to 30 m2 $4,500 to $6,500 for a complete job, with waterproofing inside the worked example. Labour $75 to $120, hourly $60 or more. Removal and disposal $25 to $50. Cites the Perth tile supplier below | updated 21 Sep 2026 | discount.com.au/bathroom/cost-to-tile-bathroom-perth/ |
+| Perth supplier | Renovation: budget $8,000 to $15,000, standard $15,000 to $28,000, premium or layout change $30,000+. Slab cut $2,000 to $6,000 per point. **Quotes hipages at $15,667 (Perth) and HIA at about $26,000 (WA)** | updated 2 Oct 2026 | discount.com.au/bathroom/how-much-do-bathroom-renovations-cost/ |
+| Perth tile supplier | Labour $45 to $65 per m2, hourly about $60. 28 m2 bathroom $3,000 to $6,000 in the FAQ, $4,500 to $7,000 in the table. Waterproofing $500 to $1,000 extra. Its table also gives labour of $75 to $120 by tile type. The old $40 to $150 is no longer there | updated 12 Apr 2026 | marblewest.com.au/tiling-costs-in-perth/ |
+| Perth specialist | Tiling most bathrooms $3,000 to $6,000, about 28 m2 floor and wall. 100 m2 floor about $6,000. **Tiling only, not a renovation** | undated | smallbathroomrenovationsperth.com.au/cheap-and-budget-tiling-perth/ |
+| Perth builder | Labour $45 to $150 per m2, hourly $45 to $60. Waterproofing $500 to $1,500 per room. Floor tile removal $25 to $50 per m2. Single tile $150 to $300, then $80 to $150 each. Call-out $150 to $250 | 25 Feb 2026 | bodabuildinggroup.com.au/blog/tile-installation-repair-replacement-costs/ |
+| Perth builder | Renovation $10,500 to $21,000, $21,000 to $36,750, $36,750 to $57,750 (its FAQ; its table gives $10,000 to $18,000, $18,000 to $30,000, $30,000 to $55,000+, with inclusions). Freight into WA can add 8 to 15% to overall renovation costs against the eastern states. Repeats the HIA $26,000 | 24 Mar 2026 | bodabuildinggroup.com.au/blog/bathroom-renovation-cost-in-perth/ |
+| Cost guide site | Tiling page unchanged from section 8, plus **tiler day rate $525 / $660 / $840** | 1 Dec 2026 | whatsthedamage.com.au/tiling-cost-perth/ |
+| Cost guide site | Renovation tiers unchanged from section 8, plus luxury $57,750 to $84,000 and **shower-only renovation $5,000 / $6,400 / $9,050** (strip out, waterproof, retile, same layout, screen extra). Basic is now a full strip-out with entry-level fittings | 3 Dec 2026 | whatsthedamage.com.au/bathroom-renovation-cost-perth/ |
+| Cost guide site | $9,000 to $16,000, $20,000 to $35,000, $38,000 to $65,000+, with inclusions per tier. Labour 10 to 20% above Melbourne. Freight 8 to 12% on materials. Western suburbs 20 to 30% above outer suburbs | 21 Aug 2026 | leadkit.com.au/blog/bathroom-renovation-cost-perth-2026 |
+| Perth renovator | $15,000 to $35,000 standard, $50,000+ in western suburbs, with a trade by trade table | 21 Aug 2026 | perthpropertyimprover.com.au/bathroom-renovation-cost-perth/ |
+| Perth renovation company | $25,000 to $50,000+ in three tiers with inclusions | 18 May 2026 | houserenovationsperth.com.au/bathroom-renovation-cost-perth/ |
+| Perth renovation company | Licensed asbestos removal $2,000 to $8,000 for a bathroom or kitchen. Partial replumb $3,000 to $7,000 | 14 Jul 2026 | houserenovationsperth.com.au/whats-actually-inside-your-walls-perth-homes-and-hidden-surprises/ |
+| Tradie marketplace | Perth renovation: basic $5,000 to $10,000, average $10,000 to $15,000, full overhaul $15,000 to $25,000 | 29 Dec 2025 | servicetasker.com.au/cost-guides/how-much-does-a-bathroom-renovation-cost-in-perth |
+| Tradie marketplace, national | $45 to $150 per m2, hourly $45 to $150 | 27 Dec 2025 | servicetasker.com.au/cost-guides/how-much-do-tilers-charge-in-australia |
+| National guide | Labour per m2: floor $40 / $60 / $90, wall $40 to $100, mosaic and feature $80 to $170. Hourly $50 to $100. Credits its table to the cost guide site above | 5 Dec 2026 | theflooringguys.com.au/tiler-rates-per-m2-in-australia-your-ultimate-guide-for-2023/ |
+| National guide | Perth bathroom renovation $18,000 to $28,000. The old WA and regional WA ranges are gone | 2 Dec 2026 | sydneyhomerenovation.com.au/how-much-does-a-bathroom-renovation-cost-in-australia/ |
+
+**Cut from the page:** the Perth tiler row ($30 to $100 per m2, $50 to $90
+hourly). Its likely source, tilertilingperth.com.au, has an expired certificate
+and could not be read. The marketplace's $40 hourly low end and $120 high end
+came from Yellow Pages, which blocked the read, so the row now uses the
+marketplace above.
+
+**Corrected:** "Replacing individual tiles, $25 to $50 per m2" was the builder's
+floor tile removal rate. The $3,000 low end for a renovation was the specialist's
+tiling-only price.
+
+**No original found:** HIA's $26,000, hipages' $15,667 and the 8 to 15% freight
+figure credited to Master Builders WA. The first two are now worded as quoted by
+a Perth supplier. The third is credited to the Perth builder that publishes it.
+
+**Not re-checked:** the calculator site and the four regrouting rows (sections 2
+and 3). Review date stays 12 September 2027.

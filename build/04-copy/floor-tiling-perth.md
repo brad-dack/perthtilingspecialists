@@ -1,6 +1,6 @@
 # Floor tiling: /floor-tiling-perth
 
-Status: APPROVED | v7, Brad, 16 November 2026 ("Approve both"). v6 14 November 2026 ("All 11 rows now"). v5 approved by Brad on 28 October 2026, v4 on 10 October 2026
+Status: APPROVED | v8, Brad, 8 December 2026 ("do all except 7"). v7, Brad, 16 November 2026 ("Approve both"). v6 14 November 2026 ("All 11 rows now"). v5 approved by Brad on 28 October 2026, v4 on 10 October 2026
 
 ## Head
 
@@ -20,6 +20,13 @@ Structure as shipped: lead, what the page covers, substrate and why it drives
 the cost, setting out, AS 3958:2023, wall tiling outside wet areas, cracked,
 loose and drummy tiles with the drummy tile diagram, asbestos in older homes,
 and the enquiry form at `#quote`.
+
+## Draft v8, 8 December 2026
+
+From the SEO audit of 8 December 2026 (Search Console 8 November to 5 December 2026, Australia). Head unchanged.
+- Second paragraph opens "Floor tiling in Perth covers", for floor tiling perth (24 impressions at 19.0).
+- H2 "Removing old tiles or tiling over them" becomes "Retiling a floor: remove the old tiles or tile over them", for re tiling floor and floor tile replacement (45 impressions at 60 to 95).
+- Two links in, from the cost guide and the bathroom page, now read "floor tiling in Perth".
 
 ## Draft v7, 16 November 2026
 

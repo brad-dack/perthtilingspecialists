@@ -1,6 +1,6 @@
 # About: /about
 
-Status: APPROVED | v2, Brad, 10 October 2026. v1 approved 15 September 2026, commit b12f05c
+Status: APPROVED | v3, Brad, 8 December 2026 ("do all except 7"). v2, Brad, 10 October 2026. v1 approved 15 September 2026, commit b12f05c
 
 ## Head
 
@@ -21,6 +21,11 @@ what we do not, what happens after you enquire, your details, how the service
 is paid for, where we cover, contact, and the enquiry form at `#quote`.
 
 Contact is a section on this page, not a page of its own.
+
+## Draft v3, 8 December 2026
+
+From the SEO audit of 8 December 2026 (Search Console 8 November to 5 December 2026, Australia). Head unchanged.
+- "Your details are not sold" becomes "Your details go to no other tiler, advertiser or data broker", because the tiler pays for the enquiry.
 
 ## Edit, 10 October 2026
 

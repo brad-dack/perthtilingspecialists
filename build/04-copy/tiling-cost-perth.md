@@ -1,6 +1,6 @@
 # Cost guide: /tiling-cost-perth
 
-Status: APPROVED | v10, Brad, 16 November 2026 ("Approve both"). v9 14 November 2026 ("All 11 rows now"). v8 approved by Brad on 29 October 2026, v7 on 28 October 2026, v6 on 16 October 2026, v5 and v4 on 10 October 2026
+Status: APPROVED | v11, Brad, 8 December 2026 ("do all except 7"). v10, Brad, 16 November 2026 ("Approve both"). v9 14 November 2026 ("All 11 rows now"). v8 approved by Brad on 29 October 2026, v7 on 28 October 2026, v6 on 16 October 2026, v5 and v4 on 10 October 2026
 
 ## Head
 
@@ -21,6 +21,17 @@ by side with their publisher types, why whole-renovation figures diverge while
 tiling-only figures converge, scope decomposition, budgeting sensibly, how to
 get a quote you can rely on, contract rights and the deposit cap, FAQs, and a
 CTA band. No form on this page: its quote links point at `/about#quote`.
+
+## Draft v11, 8 December 2026
+
+From the SEO audit of 8 December 2026 (Search Console 8 November to 5 December 2026, Australia). Head unchanged.
+- Figures re-collected and re-attributed: `build/cost-guide-perth-figures.md` section 9 lists every source, cut and correction.
+- The scope table is rebuilt. Most publishers now state their scope, so the paragraph under it changed too.
+- The HIA and marketplace averages are worded as quoted by a Perth supplier. Freight is no longer credited to Master Builders WA.
+- Contract rights: "more than $20,000", tiling credited to the regulator's guide, and a linked source line with the date checked.
+- New worked table for 10, 20 and 50 m2 floors, labelled as our arithmetic.
+- New H3 "How much do tilers charge per hour or per day?". The day rate held back since 14 November now has a Perth source.
+- Bathroom answer gains the labour-only figure, and the shower paragraph gains a shower-only price.
 
 ## Draft v10, 16 November 2026
 
